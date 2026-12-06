@@ -3,126 +3,180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aurevion Tech</title>
+  <meta name="description" content="Aurevion Tech delivers integrated engineering, industrial automation, power transmission, IoT and solar energy solutions." />
+  <title>Aurevion Tech | Engineering, Automation & Energy Solutions</title>
 
-  <!-- Font Awesome -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    crossorigin="anonymous"
-  />
+  <!-- Font Awesome Free Icons -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer" />
 
   <style>
-    /* Reset & Base */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.6;
-      scroll-behavior: smooth;
+    :root {
+      --brown: #5c3a00;
+      --brown-light: #8b5e00;
+      --gold: #d4af37;
+      --gold-light: #fff8e1;
+      --ink: #263238;
+      --muted: #5f6b72;
+      --surface: #fafafa;
+      --white: #ffffff;
     }
-    a { text-decoration: none; color: inherit; }
 
-    /* HEADER (logo-based colors) */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.7;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Header and brand */
     header {
-      background: linear-gradient(90deg, #5c3a00, #8b5e00);
-      color: white;
-      padding: 15px 20px;
+      background: linear-gradient(90deg, var(--brown), var(--brown-light));
+      color: var(--white);
+      padding: 12px 20px;
       position: sticky;
       top: 0;
       z-index: 1000;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
     }
 
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-wrap: wrap;
-      gap: 15px;
+      gap: 18px;
     }
 
     .logo {
-      height: 90px;
       width: auto;
+      height: 76px;
+      object-fit: contain;
+    }
+
+    .brand {
+      text-align: left;
     }
 
     header h1 {
-      font-size: 2em;
+      font-size: 2rem;
+      line-height: 1.2;
       letter-spacing: 1px;
+    }
+
+    .brand-tagline {
+      margin-top: 4px;
+      /* Start beneath the “e” in Aurevion: offset by the width of the first letter “A”. */
+      margin-left: calc(0.69 * 2rem + 1px);
+      color: #ffe8a3;
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
     }
 
     nav {
       margin-top: 10px;
       display: flex;
       justify-content: center;
-      gap: 20px;
+      align-items: center;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
     nav a {
-      padding: 8px 15px;
-      font-weight: bold;
+      padding: 8px 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
       border-radius: 5px;
-      transition: 0.3s;
-      color: #fff;
+      transition: background-color 0.25s, color 0.25s;
+      color: var(--white);
     }
 
     nav a:hover {
-      background-color: #d4af37; /* gold */
+      background-color: var(--gold);
       color: #3a2500;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      color: var(--white);
+      font-size: 1.8rem;
+      cursor: pointer;
     }
 
     /* Hero */
     .hero {
-      height: 80vh;
+      min-height: 76vh;
+      max-width: none;
+      margin: 0;
+      padding: 90px 20px;
       background:
-        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-        url('https://images.unsplash.com/photo-1581091215366-0b4b69b4d269?auto=format&fit=crop&w=1470&q=80')
+        linear-gradient(rgba(18, 22, 25, 0.62), rgba(18, 22, 25, 0.62)),
+        url("https://images.unsplash.com/photo-1581091215366-0b4b69b4d269?auto=format&fit=crop&w=1470&q=80")
         center/cover no-repeat;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
-      color: white;
+      color: var(--white);
       text-align: center;
-      padding: 0 20px;
     }
 
-    .hero h2 { font-size: 3em; margin-bottom: 10px; }
-    .hero h3 {
-      font-size: 1.5em;
-      margin-bottom: 20px;
-      color: #d4af37;
-      font-style: italic;
+    .hero h2 {
+      color: var(--white);
+      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+      line-height: 1.18;
+      letter-spacing: 1.2px;
+      max-width: 950px;
+      margin-bottom: 22px;
     }
 
     .hero p {
-      font-size: 1.2em;
+      max-width: 850px;
+      font-size: 1.12rem;
+      line-height: 1.8;
       margin-bottom: 30px;
-      max-width: 700px;
     }
 
-    .hero .button {
-      background-color: #d4af37;
+    .hero p .supporting-line {
+      display: block;
+      margin-top: 8px;
+    }
+
+    .button {
+      display: inline-block;
+      background-color: var(--gold);
       color: #3a2500;
-      padding: 12px 30px;
-      font-weight: bold;
-      border-radius: 8px;
-      transition: 0.3s;
+      padding: 13px 32px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      border-radius: 6px;
+      transition: transform 0.25s, background-color 0.25s;
     }
 
-    .hero .button:hover {
-      background-color: #b8962e;
+    .button:hover {
+      background-color: #e6c65b;
+      transform: translateY(-2px);
     }
 
-    /* Sections */
+    /* General sections */
     section {
-      padding: 80px 20px;
-      max-width: 1000px;
-      margin: auto;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 76px 24px;
       opacity: 0;
-      transform: translateY(30px);
-      transition: 1s ease;
-      scroll-margin-top: 140px;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+      scroll-margin-top: 150px;
     }
 
     section.visible {
@@ -130,342 +184,497 @@
       transform: translateY(0);
     }
 
-    h2 {
-      color: #5c3a00;
-      margin-bottom: 20px;
-      font-size: 2em;
+    section h2 {
+      color: var(--brown);
+      font-size: 2rem;
+      line-height: 1.25;
+      margin-bottom: 24px;
     }
 
-    h3 {
-      color: #8b5e00;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      font-size: 1.2em;
+    section h3 {
+      color: var(--brown-light);
+      font-size: 1.15rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
     }
 
-    h3 i {
-      color: #d4af37;
-      margin-right: 10px;
+    section p { margin-bottom: 16px; }
+
+    .section-intro {
+      max-width: 850px;
+      color: var(--muted);
+      margin-top: -8px;
+      margin-bottom: 26px;
     }
 
-    /* Cards */
+    /* Solution cards */
     .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 22px;
     }
 
     .card {
-      border: 1px solid #ddd;
-      padding: 20px;
+      border: 1px solid #e7e1d5;
+      border-top: 4px solid var(--gold);
+      padding: 25px 22px;
       border-radius: 10px;
-      background-color: #fafafa;
-      transition: transform 0.3s, box-shadow 0.3s;
+      background: var(--surface);
+      transition: transform 0.25s, box-shadow 0.25s;
     }
 
     .card:hover {
       transform: translateY(-5px);
-      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      box-shadow: 0 12px 26px rgba(50, 38, 15, 0.12);
     }
 
-    ul { margin-left: 20px; margin-bottom: 15px; }
+    .card h3 {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      color: var(--brown);
+      font-size: 1.12rem;
+    }
+
+    .card h3 i {
+      color: var(--gold);
+      margin-top: 3px;
+      min-width: 22px;
+    }
+
+    ul {
+      margin: 10px 0 0 20px;
+    }
+
+    li { margin-bottom: 8px; }
 
     /* Industries */
     .industries {
-      display: flex;
-      justify-content: space-around;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 20px;
     }
 
     .industry {
-      background-color: #fff8e1;
+      background: var(--gold-light);
+      border: 1px solid #f0e2b8;
       border-radius: 10px;
-      padding: 20px;
-      flex: 1 1 200px;
+      padding: 25px 18px;
       text-align: center;
+      font-weight: 600;
     }
 
     .industry i {
-      font-size: 2em;
-      color: #5c3a00;
-      margin-bottom: 10px;
+      display: block;
+      font-size: 2rem;
+      color: var(--brown);
+      margin-bottom: 12px;
     }
 
-    /* Business Model */
+    /* Industries served */
     .model {
-      background-color: #fafafa;
-      border-left: 5px solid #d4af37;
-      padding: 20px;
+      background: var(--surface);
+      border-left: 5px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+      padding: 24px;
     }
+
+    .sector-list {
+      color: var(--brown);
+      font-weight: 600;
+      margin-top: 12px;
+    }
+
+    /* Why choose us */
+    .benefits {
+      list-style: none;
+      margin: 0;
+    }
+
+    .benefits li {
+      position: relative;
+      padding-left: 32px;
+      margin-bottom: 15px;
+    }
+
+    .benefits li i {
+      position: absolute;
+      left: 0;
+      top: 5px;
+      color: var(--gold);
+    }
+
+    .supporting-heading {
+      color: var(--brown-light);
+      font-size: 1.2rem;
+      margin: -10px 0 22px;
+      font-weight: 600;
+    }
+
+    /* Vision, mission and commitment */
+    .statement {
+      background: var(--surface);
+      border-radius: 10px;
+      border-left: 5px solid var(--gold);
+      padding: 24px;
+      font-size: 1.06rem;
+    }
+
+    /* Contact */
+    .contact-details {
+      background: var(--gold-light);
+      border-radius: 10px;
+      padding: 26px;
+    }
+
+    .contact-details p {
+      margin-bottom: 12px;
+    }
+
+    .contact-details i {
+      color: var(--brown);
+      width: 25px;
+      margin-right: 7px;
+    }
+
+    .contact-details a {
+      color: var(--brown);
+      font-weight: 600;
+    }
+
+    .contact-details a:hover { text-decoration: underline; }
 
     /* Footer */
     footer {
-      background: linear-gradient(90deg, #5c3a00, #8b5e00);
-      color: white;
+      background: linear-gradient(90deg, var(--brown), var(--brown-light));
+      color: var(--white);
       text-align: center;
-      padding: 20px 0;
-      margin-top: 40px;
+      padding: 22px 15px;
+      margin-top: 35px;
+    }
+
+    footer p { margin: 0; }
+
+    /* Accessibility: reduce motion */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      section { opacity: 1; transform: none; transition: none; }
+      .card, .button { transition: none; }
     }
 
     /* Responsive */
-    @media(max-width:600px) {
-      header h1 { font-size: 1.4em; }
-      .logo { height: 45px; }
-      .hero h2 { font-size: 2em; }
-      .hero h3 { font-size: 1.2em; }
+    @media (max-width: 768px) {
+      header { padding: 10px 14px; }
+
+      .header-inner { gap: 12px; }
+
+      .logo { height: 58px; }
+
+      header h1 { font-size: 1.55rem; }
+
+      .brand-tagline {
+        margin-left: calc(0.69 * 1.55rem + 1px);
+        font-size: 0.82rem;
+        line-height: 1.35;
+      }
+
+      .menu-toggle {
+        display: block;
+        margin: 8px auto 0;
+      }
+
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+        margin-top: 8px;
+      }
+
+      .nav-menu.active { display: flex; }
+
+      nav a {
+        width: 100%;
+        text-align: center;
+        padding: 9px;
+      }
+
+      .hero {
+        min-height: 68vh;
+        padding: 70px 20px;
+      }
+
+      .hero h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
+
+      .hero p { font-size: 1rem; }
+
+      section { padding: 58px 20px; }
+
+      section h2 { font-size: 1.7rem; }
     }
 
-/* Mobile Navigation */
-.menu-toggle {
-  display: none;
-  background: none;
-  border: none;
-  color: white;
-  font-size: 1.8em;
-  cursor: pointer;
-}
-
-@media (max-width: 768px) {
-  .menu-toggle {
-    display: block;
-    margin: 10px auto 0;
-  }
-
-  .nav-menu {
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
-  }
-
-  .nav-menu.active {
-    display: flex;
-  }
-
-  nav a {
-    width: 100%;
-    text-align: center;
-    padding: 10px;
-  }
-}
-
+    @media (max-width: 420px) {
+      .logo { height: 48px; }
+      header h1 { font-size: 1.3rem; }
+      .brand-tagline {
+        margin-left: calc(0.69 * 1.3rem + 1px);
+        font-size: 0.74rem;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <header>
+    <div class="header-inner">
+      <img src="assets/logo.png" alt="Aurevion Tech logo" class="logo" />
+      <div class="brand">
+        <h1>Aurevion Tech</h1>
+        <p class="brand-tagline">Engineering Motion and Powering Innovation</p>
+      </div>
+    </div>
 
-<header>
-  <div class="header-inner">
-    <img src="assets/logo.png" alt="Aurevion Tech Logo" class="logo" />
-    <h1>Aurevion Tech</h1>
-  </div>
-<button class="menu-toggle" aria-label="Toggle navigation">
-  <i class="fas fa-bars"></i>
-</button>
-  <nav class="nav-menu">
-    <a href="#about">About Us</a>
-    <a href="#offerings">Our Offerings</a>
-    <a href="#industries">Industry Focused</a>
-    <a href="#model">Business Model</a>
-    <a href="#why">Why Aurevion Tech?</a>
-    <a href="#vision">Vision</a>
-    <a href="#mission">Mission</a>
-    <a href="#committed-to">Commitment</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+    <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
 
-<!-- Hero -->
-<section class="hero">
-  <h2>ENGINEERING. AUTOMATION. ENERGY.</h2>
-  <h3>Driving Industry Forward Through Smarter Engineering & Sustainable Energy.</h3>
-  <h4>Engineering Motion. Powering Innovations</h4>
-  
-  <p>
-    Delivering integrated solutions across Factory Automation, Power Transmission, IoT Integration,
-    Engineering Services and Solar Energy. We empower industries, businesses and homes with innovative
-    technologies that enhance productivity, operational efficiency, reliability and sustainability.
-  </p>
-  
-  <h5>AUTOMATE | DRIVE | CONNECT | POWER</h5>
-  
-  <a href="#contact" class="button">EXPLORE OUR SOLUTIONS- Get in Touch</a>
-</section>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <a href="#about">About Us</a>
+      <a href="#offerings">Our Offerings</a>
+      <a href="#industries">Industry Focus</a>
+      <a href="#model">Industries We Serve</a>
+      <a href="#why">Why Aurevion Tech?</a>
+      <a href="#vision">Vision</a>
+      <a href="#mission">Mission</a>
+      <a href="#committed-to">Commitment</a>
+      <a href="#contact">Get in Touch</a>
+    </nav>
+  </header>
 
-<!-- About -->
-<section id="about">
-  <h2>About AUREVION TECH</h2>
-  <p><strong>Engineering Excellence. Technology Integration. Sustainable Growth.</p>
-  <p>
-    AUREVION TECH is an engineering and technology solutions company delivering integrated solutions across 
-    Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.
-    
-    With a focus on innovation, engineering expertise and customer-centric solutions, 
-    we support industries and businesses in improving operational performance, 
-    optimizing energy utilization and embracing digital transformation.
-
-    From industrial drive systems and automation technologies to intelligent connectivity and rooftop solar solutions, 
-    AUREVION TECH combines engineering capabilities with emerging technologies to deliver reliable, 
-    efficient and sustainable solutions.
-
-    Our commitment is to empower customers through technology, engineering excellence and long-term value creation.
-  </p>
+  <!-- Home / Hero -->
+  <section class="hero">
+    <h2>Engineering Smarter Industries Through Automation and Energy Solutions</h2>
+    <p>
+      Delivering integrated solutions across Factory Automation, Power Transmission, IoT Integration,
+      Engineering Services and Solar Energy.
+      <span class="supporting-line">
+        We empower industries, businesses and homes with innovative technologies that enhance productivity,
+        operational efficiency, reliability and sustainability.
+      </span>
+    </p>
+    <a href="#contact" class="button">Get in Touch</a>
   </section>
 
-<!-- Offerings -->
-<section id="offerings">
-  <h2>OUR CORE SOLUTIONS</h2>
-  <div class="cards">
-    <div class="card">
-      <h3><i class="fas fa-cogs"></i>INDUSTRIAL AUTOMATION</h3>
-      <ul>
-        <li>PLC, HMI, SCADA, VFD, Servo Motors & Servo Drives, Motion Control & Positioning Systems </li>
-        <li>Industrial Control Panels, Automation System Integration, Machine Automation & Retrofit Solutions</li>
-        <li>Industrial Electrical Engineering, Commissioning & Technical Support</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><i class="fas fa-robot"></i>SOLAR ENERGY SOLUTIONS</h3>
-      <ul>
-        <li>Solar Rooftop Systems, Residential Solar</li>
-        <li>On-Grid, Off-Grid, Hybrid Solar Systems</li>
-        <li>Commercial & Industrial Solar, Solar EPC & Installation</li>
-        <li>PM Surya Ghar – Muft Bijli Yojana</li>
-      </ul>
-    </div>
-    <div class="card">
-
-      <h3><i class="fas fa-robot"></i>IoT & DIGITAL SOLUTIONS</h3>
-      <ul>
-        <li>Industrial IoT Integration, Machine Monitoring, Remote Monitoring Solutions</li>
-        <li>Energy Monitoring, Smart Sensors & Connectivity, Industrial Data Acquisition, </li>
-        <li>Digital Dashboards, Smart Manufacturing Solutions</li>
-        <li>Equipment Performance Monitoring</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h3><i class="fas fa-industry"></i>POWER TRANSMISSION</h3>
-      <ul>
-        <li>Gearboxes(Worm,Helical & Bevel Helical),Geared Motors,Brake Motors</li>
-        <li>Precision Planetary Gearboxes,Pulleys & Sprockets </li>
-        <li>Servo Gearboxes,Precision Planetary Gearboxes,Belts (V-belts, timing belts, conveyor belts)</li>
-        <li>Application-Based Drive Selection,Belts (V-belts, timing belts, conveyor belts),</li>
-      </ul>
-  </div>
-</section>
-
-<!-- Industries -->
-<section id="industries">
-  <h2>Industry Focused</h2>
-  <div class="industries">
-    <div class="industry"><i class="fas fa-industry"></i> Manufacturing & Processing</div>
-    <div class="industry"><i class="fas fa-building"></i> Infrastructure & Utilities</div>
-    <div class="industry"><i class="fas fa-bolt"></i> Energy & Power Systems</div>
-  </div>
-</section>
-
-<!-- Business Model -->
-<section id="model">
-  <h2>INDUSTRIES WE SERVE</h2>
-  <div class="model">
-    We cater to a wide range of industrial and commercial sectors through our 
-    integrated engineering, automation, power transmission, digital and renewable energy capabilities.
-    
-     <strong>Cement | Material Handling | Manufacturing | OEMs | Packaging | Textile | Logistics | 
-     Process Industries | Infrastructure | Commercial Buildings | Renewable Energy
-     </div>
-</section>
-
-<!-- Why -->
-<section id="why">
-  <h2>Why Choose AUREVION TECH?</h2>
-  <h2>Technology. Reliability. Innovation.</h2>
-  <ul>
-    <li>✔ Integrated Engineering Solutions – Automation, power transmission, digital technologies and renewable energy under one engineering-focused brand.</li>
-    <li>✔ Application-Oriented Expertise – Solutions aligned with equipment requirements, operational conditions and customer objectives.</li>
-    <li>✔ Technology & Innovation – Adopting modern engineering technologies, intelligent automation and renewable energy solutions.</li>
-    <li>✔ Customer-Centric Approach – Focused on understanding requirements and delivering practical, customized solutions.</li>
-    <li>✔ Reliable Technical Support – Engineering guidance, product selection, installation coordination and technical assistance..</li>
-    <li>✔ Sustainability & Efficiency – Supporting energy efficiency, improved productivity and sustainable technology adoption.</li>
-    <li style="font-size: 20px;">✔ <b>Multiple Brands. One Trusted Partner</b></li>
-  </ul>
-</section>
-
-<!-- Vision -->
-<section id="vision">
-  <h2>Aurevion Tech Vision</h2>
-  <ul>
-    <li>
-      To be a trusted global leader in industrial automation and power transmission
-      solutions, empowering industries to achieve precision, performance, and
-      sustainability through innovation and intelligent engineering.
-    </li>
-  </ul>
-</section>
-
-<!-- Mission -->
-<section id="mission">
-  <h2>Aurevion Tech Mission</h2>
-  <ul>
-    <li>
-      Our mission is to engineer motion and power innovation by delivering
-      customized, high-quality automation, control, and power transmission solutions.
-    </li>
-  </ul>
-</section>
-
-<!-- Commitment -->
-<section id="committed-to">
-  <h2>We are committed to</h2>
-  <ul>
-    <li>✔ Enhancing industrial efficiency and productivity</li>
-    <li>✔ Tailored solutions for unique operational needs</li>
-    <li>✔ Long-term partnerships based on trust</li>
-    <li>✔ Sustainability and energy efficiency</li>
-  </ul>
-</section>
-
-<!-- Contact -->
-<section id="contact">
-  <h2>Contact Us</h2>
-  <div class="contact">
-    <p>Email:
-      <a href="mailto:aureviontech@gmail.com">aureviontech@gmail.com</a>,
-      <a href="mailto:info@aureviontech.com">info@aureviontech.com</a>
+  <!-- About -->
+  <section id="about">
+    <h2>About Aurevion Tech</h2>
+    <p><strong>Engineering Excellence. Technology Integration. Sustainable Growth.</strong></p>
+    <p>
+      AUREVION TECH is an engineering and technology solutions company delivering integrated solutions across
+      Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.
     </p>
-    <p>Mobile: +91 9538325893</p>
-    <p>Location: Salem, Tamil Nadu, India</p>
-    <p>Website: <a href="https://www.aureviontech.com">https://www.aureviontech.com</a></p>
-  </div>
-</section>
+    <p>
+      With a focus on innovation, engineering expertise and customer-centric solutions, we support industries
+      and businesses in improving operational performance, optimizing energy utilization and embracing digital
+      transformation.
+    </p>
+    <p>
+      From industrial drive systems and automation technologies to intelligent connectivity and rooftop solar
+      solutions, AUREVION TECH combines engineering capabilities with emerging technologies to deliver reliable,
+      efficient and sustainable solutions.
+    </p>
+    <p>
+      Our commitment is to empower customers through technology, engineering excellence and long-term value creation.
+    </p>
+  </section>
 
-<footer>
-  <p>&copy; 2025 Aurevion Tech. All rights reserved.</p>
-</footer>
+  <!-- Offerings -->
+  <section id="offerings">
+    <h2>Our Core Solutions</h2>
+    <p class="section-intro">
+      Integrated products, services and engineering capabilities designed to support industrial and commercial needs.
+    </p>
 
-<script>
-  const sections = document.querySelectorAll('section');
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-      }
+    <div class="cards">
+      <div class="card">
+        <h3><i class="fas fa-gears" aria-hidden="true"></i>Industrial Automation</h3>
+        <ul>
+          <li>PLC, HMI, SCADA, VFD, servo motors and servo drives</li>
+          <li>Motion control and positioning systems</li>
+          <li>Industrial control panels, automation system integration, machine automation and retrofit solutions</li>
+          <li>Industrial electrical engineering, commissioning and technical support</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-solar-panel" aria-hidden="true"></i>Solar Energy Solutions</h3>
+        <ul>
+          <li>Solar rooftop systems and residential solar</li>
+          <li>On-grid, off-grid and hybrid solar systems</li>
+          <li>Commercial and industrial solar, solar EPC and installation</li>
+          <li>PM Surya Ghar – Muft Bijli Yojana</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-network-wired" aria-hidden="true"></i>IoT &amp; Digital Solutions</h3>
+        <ul>
+          <li>Industrial IoT integration, machine monitoring and remote monitoring solutions</li>
+          <li>Energy monitoring, smart sensors and connectivity</li>
+          <li>Industrial data acquisition and digital dashboards</li>
+          <li>Smart manufacturing and equipment performance monitoring</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><i class="fas fa-industry" aria-hidden="true"></i>Power Transmission</h3>
+        <ul>
+          <li>Worm, helical and bevel-helical gearboxes, geared motors and brake motors</li>
+          <li>Precision planetary gearboxes, pulleys and sprockets</li>
+          <li>Servo gearboxes and industrial belts, including V-belts, timing belts and conveyor belts</li>
+          <li>Application-based drive selection</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Focus -->
+  <section id="industries">
+    <h2>Industry Focus</h2>
+    <div class="industries">
+      <div class="industry">
+        <i class="fas fa-industry" aria-hidden="true"></i>
+        Manufacturing &amp; Processing
+      </div>
+      <div class="industry">
+        <i class="fas fa-building" aria-hidden="true"></i>
+        Infrastructure &amp; Utilities
+      </div>
+      <div class="industry">
+        <i class="fas fa-bolt" aria-hidden="true"></i>
+        Energy &amp; Power Systems
+      </div>
+    </div>
+  </section>
+
+  <!-- Industries Served -->
+  <section id="model">
+    <h2>Industries We Serve</h2>
+    <div class="model">
+      <p>
+        We cater to a wide range of industrial and commercial sectors through our integrated engineering,
+        automation, power transmission, digital and renewable energy capabilities.
+      </p>
+      <p class="sector-list">
+        Cement | Material Handling | Manufacturing | OEMs | Packaging | Textile | Logistics |
+        Process Industries | Infrastructure | Commercial Buildings | Renewable Energy
+      </p>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section id="why">
+    <h2>Why Choose Aurevion Tech?</h2>
+    <p class="supporting-heading">Technology. Reliability. Innovation.</p>
+    <ul class="benefits">
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Integrated Engineering Solutions</strong> – Automation, power transmission, digital technologies and renewable energy under one engineering-focused brand.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Application-Oriented Expertise</strong> – Solutions aligned with equipment requirements, operational conditions and customer objectives.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Technology &amp; Innovation</strong> – Adopting modern engineering technologies, intelligent automation and renewable energy solutions.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Customer-Centric Approach</strong> – Focused on understanding requirements and delivering practical, customized solutions.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Reliable Technical Support</strong> – Engineering guidance, product selection, installation coordination and technical assistance.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Sustainability &amp; Efficiency</strong> – Supporting energy efficiency, improved productivity and sustainable technology adoption.</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Multiple Brands. One Trusted Partner.</strong></li>
+    </ul>
+  </section>
+
+  <!-- Vision -->
+  <section id="vision">
+    <h2>Our Vision</h2>
+    <div class="statement">
+      To be a trusted global leader in industrial automation and power transmission solutions,
+      empowering industries to achieve precision, performance and sustainability through innovation
+      and intelligent engineering.
+    </div>
+  </section>
+
+  <!-- Mission -->
+  <section id="mission">
+    <h2>Our Mission</h2>
+    <div class="statement">
+      Our mission is to engineer motion and power innovation by delivering customized, high-quality
+      automation, control and power transmission solutions.
+    </div>
+  </section>
+
+  <!-- Commitment -->
+  <section id="committed-to">
+    <h2>Our Commitment</h2>
+    <ul class="benefits">
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Enhancing industrial efficiency and productivity</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Delivering tailored solutions for unique operational needs</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Building long-term partnerships based on trust</li>
+      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Supporting sustainability and energy efficiency</li>
+    </ul>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Get in Touch</h2>
+    <p class="section-intro">
+      Have a project in mind or need help choosing the right engineering solution? Get in touch with our team.
+    </p>
+    <div class="contact-details">
+      <p><i class="fas fa-envelope" aria-hidden="true"></i>Email:
+        <a href="mailto:aureviontech@gmail.com">aureviontech@gmail.com</a>,
+        <a href="mailto:info@aureviontech.com">info@aureviontech.com</a>
+      </p>
+      <p><i class="fas fa-phone" aria-hidden="true"></i>Mobile: <a href="tel:+919538325893">+91 9538325893</a></p>
+      <p><i class="fas fa-location-dot" aria-hidden="true"></i>Location: Salem, Tamil Nadu, India</p>
+      <p><i class="fas fa-globe" aria-hidden="true"></i>Website:
+        <a href="https://www.aureviontech.com" target="_blank" rel="noopener noreferrer">www.aureviontech.com</a>
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Aurevion Tech. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Reveal sections as they enter the viewport.
+    const sections = document.querySelectorAll("section");
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      sections.forEach(section => observer.observe(section));
+    } else {
+      sections.forEach(section => section.classList.add("visible"));
+    }
+
+    // Mobile navigation toggle and close menu after selecting a section.
+    const toggleBtn = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector(".nav-menu");
+
+    toggleBtn.addEventListener("click", () => {
+      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+      navMenu.classList.toggle("active");
     });
-  }, { threshold: 0.1 });
 
-  sections.forEach(section => observer.observe(section));
-
-const toggleBtn = document.querySelector('.menu-toggle');
-  const navMenu = document.querySelector('.nav-menu');
-
-  toggleBtn.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-  });
-
-</script>
-
+    navMenu.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("active");
+        toggleBtn.setAttribute("aria-expanded", "false");
+      });
+    });
+  </script>
 </body>
 </html>
