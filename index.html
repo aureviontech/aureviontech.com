@@ -3,676 +3,639 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Aurevion Tech delivers integrated engineering, industrial automation, power transmission, IoT and solar energy solutions." />
-  <title>Aurevion Tech | Engineering, Automation & Energy Solutions</title>
+  <meta name="description" content="Aurevion Tech delivers engineering and technology solutions across industrial automation, power transmission, IoT integration, electrical engineering and renewable energy." />
+  <meta name="theme-color" content="#101f33" />
+  <title>Aurevion Tech | Engineering Motion and Powering Innovation</title>
 
-  <!-- Font Awesome Free Icons -->
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-        crossorigin="anonymous"
-        referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
     :root {
-      --brown: #5c3a00;
-      --brown-light: #8b5e00;
-      --gold: #d4af37;
-      --gold-light: #fff8e1;
-      --ink: #263238;
-      --muted: #5f6b72;
-      --surface: #fafafa;
-      --white: #ffffff;
+      --navy: #101f33;
+      --navy-2: #172d47;
+      --blue: #244765;
+      --gold: #d7ad55;
+      --gold-light: #f5e8c9;
+      --ink: #1d2b3a;
+      --muted: #647386;
+      --paper: #f6f8fb;
+      --white: #fff;
+      --line: #e4e9ef;
+      --brand-size: 2rem;
+      --container: 1160px;
+      --shadow: 0 18px 50px rgba(16, 31, 51, .10);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
-
+    html { scroll-behavior: smooth; scroll-padding-top: 120px; }
     body {
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      line-height: 1.7;
+      font-family: "DM Sans", "Segoe UI", sans-serif;
       color: var(--ink);
       background: var(--white);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
     }
-
     a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    .container { width: min(var(--container), calc(100% - 48px)); margin: 0 auto; }
 
-    /* Header and brand */
-    header {
-      background: linear-gradient(90deg, var(--brown), var(--brown-light));
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 1000;
       color: var(--white);
-      padding: 12px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
+      background: rgba(16, 31, 51, .97);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 8px 26px rgba(8, 20, 35, .12);
     }
-
-    .header-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
+    .header-top {
+      min-height: 88px;
+      display: flex; align-items: center; justify-content: center;
+      gap: 16px;
+      padding: 10px 24px 4px;
     }
-
-    .logo {
-      width: auto;
-      height: 76px;
-      object-fit: contain;
+    .logo { height: 66px; width: auto; object-fit: contain; }
+    .brand { text-align: left; }
+    .brand-name {
+      font-family: "Manrope", sans-serif;
+      font-size: var(--brand-size);
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -.8px;
+      color: #fff;
     }
-
-    .brand {
-      text-align: left;
-    }
-
-    header h1 {
-      font-size: 2rem;
-      line-height: 1.2;
-      letter-spacing: 1px;
-    }
-
     .brand-tagline {
       margin-top: 4px;
-      /* Start beneath the “e” in Aurevion: offset by the width of the first letter “A”. */
-      margin-left: calc(0.69 * 2rem + 1px);
-      color: #ffe8a3;
-      font-size: 1rem;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-    }
-
-    nav {
-      margin-top: 10px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      padding: 8px 12px;
+      margin-left: calc(var(--brand-size) * .69);
+      color: #e8c77f;
+      font-size: .86rem;
+      line-height: 1.35;
       font-weight: 600;
-      font-size: 0.94rem;
+      letter-spacing: .35px;
+      white-space: nowrap;
+    }
+    .nav-wrap { border-top: 1px solid rgba(255,255,255,.08); }
+    .nav-menu {
+      min-height: 48px;
+      display: flex; justify-content: center; align-items: center;
+      gap: 8px; flex-wrap: wrap;
+    }
+    .nav-menu a {
+      color: rgba(255,255,255,.88);
+      font-size: .88rem; font-weight: 600;
+      padding: 11px 14px;
+      transition: color .2s ease, background .2s ease;
       border-radius: 5px;
-      transition: background-color 0.25s, color 0.25s;
-      color: var(--white);
     }
-
-    nav a:hover {
-      background-color: var(--gold);
-      color: #3a2500;
+    .nav-menu a:hover, .nav-menu a:focus-visible {
+      color: var(--gold-light); background: rgba(255,255,255,.08);
+      outline: none;
     }
-
     .menu-toggle {
-      display: none;
-      background: none;
-      border: 0;
-      color: var(--white);
-      font-size: 1.8rem;
-      cursor: pointer;
+      display: none; border: 0; background: transparent; color: white;
+      font-size: 1.5rem; cursor: pointer; padding: 8px 12px;
     }
 
     /* Hero */
     .hero {
-      min-height: 76vh;
-      max-width: none;
-      margin: 0;
-      padding: 90px 20px;
+      min-height: 630px;
+      display: flex; align-items: center;
+      color: white;
+      position: relative; overflow: hidden;
       background:
-        linear-gradient(rgba(18, 22, 25, 0.62), rgba(18, 22, 25, 0.62)),
-        url("https://images.unsplash.com/photo-1581091215366-0b4b69b4d269?auto=format&fit=crop&w=1470&q=80")
-        center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: var(--white);
-      text-align: center;
+        linear-gradient(90deg, rgba(10, 25, 43, .96) 0%, rgba(12, 31, 51, .88) 46%, rgba(12, 31, 51, .42) 100%),
+        url("https://images.unsplash.com/photo-1581091215366-0b4b69b4d269?auto=format&fit=crop&w=2000&q=85") center/cover no-repeat;
     }
-
-    .hero h2 {
-      color: var(--white);
-      font-size: clamp(2.2rem, 4.5vw, 3.5rem);
-      line-height: 1.18;
-      letter-spacing: 1.2px;
-      max-width: 950px;
+    .hero::after {
+      content: ""; position: absolute; inset: auto -8% -190px auto;
+      width: 580px; height: 580px; border: 1px solid rgba(215,173,85,.22);
+      border-radius: 50%; box-shadow: 0 0 0 45px rgba(215,173,85,.035), 0 0 0 95px rgba(215,173,85,.025);
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative; z-index: 1;
+      width: min(var(--container), calc(100% - 48px));
+      margin: 0 auto; padding: 100px 0 110px;
+      text-align: left;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 11px;
+      color: #e8c77f; text-transform: uppercase;
+      font-size: .76rem; font-weight: 700; letter-spacing: 2.2px;
       margin-bottom: 22px;
     }
-
-    .hero p {
-      max-width: 850px;
-      font-size: 1.12rem;
-      line-height: 1.8;
-      margin-bottom: 30px;
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: var(--gold); }
+    .hero h1 {
+      max-width: 780px;
+      font-family: "Manrope", sans-serif;
+      font-size: clamp(2.6rem, 5.2vw, 4.65rem);
+      line-height: 1.12; letter-spacing: -2px;
+      font-weight: 800; margin-bottom: 24px;
+      text-align: left;
     }
-
-    .hero p .supporting-line {
-      display: block;
-      margin-top: 8px;
+    .hero h1 span { color: #e8c77f; }
+    .hero-lead {
+      max-width: 690px; color: rgba(255,255,255,.88);
+      font-size: 1.12rem; line-height: 1.85; margin-bottom: 13px;
     }
-
+    .hero-support {
+      max-width: 720px; color: rgba(255,255,255,.72);
+      font-size: 1rem; line-height: 1.8; margin-bottom: 32px;
+    }
     .button {
-      display: inline-block;
-      background-color: var(--gold);
-      color: #3a2500;
-      padding: 13px 32px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      border-radius: 6px;
-      transition: transform 0.25s, background-color 0.25s;
+      display: inline-flex; align-items: center; gap: 12px;
+      background: var(--gold); color: var(--navy);
+      border: 1px solid var(--gold);
+      padding: 14px 23px; border-radius: 4px;
+      font-weight: 800; font-size: .92rem;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 24px rgba(215,173,85,.18);
     }
+    .button:hover { background: #e7c77f; transform: translateY(-2px); box-shadow: 0 12px 28px rgba(215,173,85,.25); }
 
-    .button:hover {
-      background-color: #e6c65b;
-      transform: translateY(-2px);
-    }
-
-    /* General sections */
-    section {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 76px 24px;
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
-      scroll-margin-top: 150px;
-    }
-
-    section.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    section h2 {
-      color: var(--brown);
-      font-size: 2rem;
-      line-height: 1.25;
-      margin-bottom: 24px;
-    }
-
-    section h3 {
-      color: var(--brown-light);
-      font-size: 1.15rem;
-      line-height: 1.4;
+    /* Section system */
+    section.content-section { padding: 92px 0; }
+    .section-kicker {
+      color: #a77c2d; text-transform: uppercase;
+      letter-spacing: 2px; font-size: .74rem; font-weight: 800;
       margin-bottom: 12px;
     }
-
-    section p { margin-bottom: 16px; }
-
-    .section-intro {
-      max-width: 850px;
-      color: var(--muted);
-      margin-top: -8px;
-      margin-bottom: 26px;
+    .section-title {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy); font-size: clamp(2rem, 3.2vw, 2.8rem);
+      line-height: 1.2; letter-spacing: -.8px;
+      margin-bottom: 20px;
     }
+    .section-intro { max-width: 760px; color: var(--muted); font-size: 1.04rem; }
+    .section-heading { margin-bottom: 38px; }
+    .soft-section { background: var(--paper); }
 
-    /* Solution cards */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 22px;
+    /* About */
+    .about-grid {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, .75fr);
+      gap: 58px; align-items: start;
     }
-
-    .card {
-      border: 1px solid #e7e1d5;
-      border-top: 4px solid var(--gold);
-      padding: 25px 22px;
-      border-radius: 10px;
-      background: var(--surface);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 26px rgba(50, 38, 15, 0.12);
-    }
-
-    .card h3 {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
-      color: var(--brown);
-      font-size: 1.12rem;
-    }
-
-    .card h3 i {
-      color: var(--gold);
-      margin-top: 3px;
-      min-width: 22px;
-    }
-
-    ul {
-      margin: 10px 0 0 20px;
-    }
-
-    li { margin-bottom: 8px; }
-
-    /* Industries */
-    .industries {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 20px;
-    }
-
-    .industry {
-      background: var(--gold-light);
-      border: 1px solid #f0e2b8;
-      border-radius: 10px;
-      padding: 25px 18px;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    .industry i {
-      display: block;
-      font-size: 2rem;
-      color: var(--brown);
-      margin-bottom: 12px;
-    }
-
-    /* Industries served */
-    .model {
-      background: var(--surface);
-      border-left: 5px solid var(--gold);
-      border-radius: 0 8px 8px 0;
-      padding: 24px;
-    }
-
-    .sector-list {
-      color: var(--brown);
-      font-weight: 600;
-      margin-top: 12px;
-    }
-
-    /* Why choose us */
-    .benefits {
+    .about-copy p { color: #526174; margin-bottom: 18px; }
+    .about-copy strong { color: var(--navy); font-weight: 800; }
+    .about-product-list {
       list-style: none;
-      margin: 0;
+      margin: 4px 0 22px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
     }
-
-    .benefits li {
+    .about-product-list li {
       position: relative;
-      padding-left: 32px;
-      margin-bottom: 15px;
+      padding: 12px 15px 12px 38px;
+      color: #526174;
+      background: #f6f8fb;
+      border-left: 2px solid var(--gold);
+      border-radius: 0 5px 5px 0;
+      font-size: .94rem;
+      line-height: 1.65;
+      overflow-wrap: break-word;
     }
-
-    .benefits li i {
+    .about-product-list li::before {
+      content: "✓";
+      font-family: "DM Sans", sans-serif;
+      font-weight: 800;
       position: absolute;
-      left: 0;
-      top: 5px;
-      color: var(--gold);
+      left: 14px;
+      top: 13px;
+      color: #a77c2d;
+      font-size: .8rem;
     }
+    .about-copy .about-commitment {
+      margin-top: 24px;
+      padding: 17px 19px;
+      background: #fbf7ed;
+      border-left: 3px solid var(--gold);
+      border-radius: 0 5px 5px 0;
+    }
+    .about-copy .about-motto {
+      color: var(--navy); font-family: "Manrope", sans-serif;
+      font-size: 1.12rem; font-weight: 800; margin-bottom: 22px;
+    }
+    .about-aside {
+      position: relative; overflow: hidden;
+      background: var(--navy); color: white;
+      padding: 34px 30px; border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+    .about-aside::before {
+      content: ""; position: absolute; width: 190px; height: 190px;
+      right: -80px; top: -80px; border: 1px solid rgba(215,173,85,.45);
+      border-radius: 50%; box-shadow: 0 0 0 22px rgba(215,173,85,.06);
+    }
+    .aside-icon {
+      width: 52px; height: 52px; display: grid; place-items: center;
+      color: var(--gold); border: 1px solid rgba(215,173,85,.45);
+      border-radius: 50%; font-size: 1.25rem; margin-bottom: 23px;
+    }
+    .about-aside h3 {
+      font-family: "Manrope", sans-serif; font-size: 1.28rem;
+      margin-bottom: 12px; position: relative;
+    }
+    .about-aside p { color: rgba(255,255,255,.75); font-size: .94rem; position: relative; }
+    .supply-points { list-style: none; margin-top: 20px; position: relative; }
+    .supply-points li {
+      display: flex; gap: 11px; align-items: flex-start;
+      padding: 11px 0; border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.9); font-size: .9rem;
+    }
+    .supply-points i { color: var(--gold); margin-top: 5px; }
 
-    .supporting-heading {
-      color: var(--brown-light);
-      font-size: 1.2rem;
-      margin: -10px 0 22px;
-      font-weight: 600;
+    /* Product categories */
+    .category-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+      margin-top: 34px;
     }
+    .category-card {
+      background: white; border: 1px solid var(--line);
+      border-radius: 7px; padding: 25px 24px;
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .category-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: #d9c18d; }
+    .category-card .icon {
+      width: 46px; height: 46px; display: grid; place-items: center;
+      color: var(--navy); background: #f6edda; border-radius: 6px;
+      font-size: 1.15rem; margin-bottom: 18px;
+    }
+    .category-card h3 {
+      font-family: "Manrope", sans-serif; color: var(--navy);
+      font-size: 1.08rem; margin-bottom: 12px;
+    }
+    .category-card p { color: var(--muted); font-size: .92rem; line-height: 1.75; }
 
-    /* Vision, mission and commitment */
-    .statement {
-      background: var(--surface);
-      border-radius: 10px;
-      border-left: 5px solid var(--gold);
-      padding: 24px;
-      font-size: 1.06rem;
+    /* Core solutions */
+    .solution-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px;
     }
+    .solution-card {
+      display: flex; gap: 20px; align-items: flex-start;
+      background: white; border: 1px solid var(--line);
+      padding: 28px; border-radius: 7px;
+      transition: box-shadow .2s ease, transform .2s ease;
+    }
+    .solution-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .solution-icon {
+      flex: 0 0 52px; width: 52px; height: 52px;
+      display: grid; place-items: center;
+      background: var(--navy); color: var(--gold);
+      border-radius: 6px; font-size: 1.25rem;
+    }
+    .solution-card h3 {
+      color: var(--navy); font-family: "Manrope", sans-serif;
+      font-size: 1.12rem; margin: 1px 0 9px;
+    }
+    .solution-card p { color: var(--muted); font-size: .93rem; }
+    .solution-card ul { margin: 10px 0 0 18px; color: #59697b; font-size: .9rem; }
+    .solution-card li { margin-bottom: 5px; }
+
+    /* Industry strip */
+    .industry-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .industry-card {
+      background: white; border: 1px solid var(--line);
+      padding: 27px 22px; border-radius: 7px;
+      display: flex; align-items: center; gap: 17px;
+    }
+    .industry-card i { color: #a77c2d; font-size: 1.6rem; }
+    .industry-card strong { display: block; color: var(--navy); font-family: "Manrope", sans-serif; font-size: .98rem; }
+    .industry-card span { color: var(--muted); font-size: .84rem; }
+
+    .sectors {
+      margin-top: 24px; padding: 25px 28px;
+      background: var(--navy); color: white; border-radius: 7px;
+    }
+    .sectors h3 { font-family: "Manrope", sans-serif; margin-bottom: 10px; font-size: 1.1rem; }
+    .sectors p { color: rgba(255,255,255,.76); font-size: .94rem; }
+
+    /* Why us / commitment */
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .why-item { padding: 22px 20px; border-left: 2px solid var(--gold); background: var(--paper); }
+    .why-item h3 { color: var(--navy); font-family: "Manrope", sans-serif; font-size: 1rem; margin-bottom: 7px; }
+    .why-item p { color: var(--muted); font-size: .9rem; }
+    .commitment {
+      background: linear-gradient(120deg, var(--navy), #1c3b59);
+      color: white; padding: 48px 52px; border-radius: 8px;
+      display: flex; align-items: center; justify-content: space-between; gap: 35px;
+      position: relative; overflow: hidden;
+    }
+    .commitment::after {
+      content: ""; position: absolute; width: 300px; height: 300px;
+      border: 1px solid rgba(215,173,85,.3); border-radius: 50%;
+      right: -90px; top: -170px; box-shadow: 0 0 0 28px rgba(215,173,85,.05), 0 0 0 58px rgba(215,173,85,.035);
+    }
+    .commitment-copy { max-width: 760px; position: relative; z-index: 1; }
+    .commitment .section-kicker { color: var(--gold); }
+    .commitment h2 { font-family: "Manrope", sans-serif; font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 12px; }
+    .commitment p { color: rgba(255,255,255,.78); }
 
     /* Contact */
-    .contact-details {
-      background: var(--gold-light);
-      border-radius: 10px;
-      padding: 26px;
+    .contact-section { background: #f3f6f9; }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; align-items: start; }
+    .contact-copy p { color: var(--muted); max-width: 420px; }
+    .contact-panel {
+      background: white; border: 1px solid var(--line); border-radius: 8px;
+      padding: 30px 32px; box-shadow: 0 12px 35px rgba(16,31,51,.06);
     }
+    .contact-row { display: flex; gap: 15px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .contact-row:last-child { border-bottom: 0; }
+    .contact-row i { color: #a77c2d; width: 20px; margin-top: 4px; }
+    .contact-row strong { display: block; color: var(--navy); font-size: .82rem; text-transform: uppercase; letter-spacing: .7px; }
+    .contact-row span, .contact-row a { color: #526174; font-size: .95rem; }
+    .contact-row a:hover { color: #9a6f20; text-decoration: underline; }
 
-    .contact-details p {
-      margin-bottom: 12px;
+    footer { background: #0b1726; color: rgba(255,255,255,.65); padding: 23px 20px; text-align: center; font-size: .85rem; }
+    footer strong { color: white; }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { min-height: 580px; }
     }
-
-    .contact-details i {
-      color: var(--brown);
-      width: 25px;
-      margin-right: 7px;
+    @media (max-width: 700px) {
+      :root { --brand-size: 1.55rem; }
+      .header-top { min-height: 75px; padding: 9px 14px 5px; gap: 10px; }
+      .logo { height: 53px; }
+      .brand-tagline { font-size: .68rem; letter-spacing: .12px; }
+      .menu-toggle { display: block; margin: 0 auto 5px; }
+      .nav-wrap { border-top: 1px solid rgba(255,255,255,.08); }
+      .nav-menu { display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 16px 13px; }
+      .nav-menu.active { display: flex; }
+      .nav-menu a { text-align: center; padding: 10px; }
+      .hero { min-height: 570px; background-position: 58% center; }
+      .hero-content { padding: 75px 0 82px; }
+      .hero h1 { letter-spacing: -1.2px; }
+      section.content-section { padding: 66px 0; }
+      .solution-grid, .industry-grid, .contact-grid { grid-template-columns: 1fr; }
+      .commitment { padding: 34px 27px; }
     }
-
-    .contact-details a {
-      color: var(--brown);
-      font-weight: 600;
+    @media (max-width: 520px) {
+      .container, .hero-content { width: min(100% - 36px, var(--container)); }
+      :root { --brand-size: 1.34rem; }
+      .header-top { gap: 8px; }
+      .logo { height: 45px; }
+      .brand-tagline { font-size: .58rem; }
+      .category-grid, .why-grid { grid-template-columns: 1fr; }
+      .solution-card { padding: 22px 19px; gap: 15px; }
+      .solution-icon { flex-basis: 44px; width: 44px; height: 44px; }
+      .contact-panel { padding: 22px 20px; }
+      .hero h1 { font-size: clamp(2.35rem, 11vw, 3.15rem); }
     }
-
-    .contact-details a:hover { text-decoration: underline; }
-
-    /* Footer */
-    footer {
-      background: linear-gradient(90deg, var(--brown), var(--brown-light));
-      color: var(--white);
-      text-align: center;
-      padding: 22px 15px;
-      margin-top: 35px;
-    }
-
-    footer p { margin: 0; }
-
-    /* Accessibility: reduce motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      section { opacity: 1; transform: none; transition: none; }
-      .card, .button { transition: none; }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-      header { padding: 10px 14px; }
-
-      .header-inner { gap: 12px; }
-
-      .logo { height: 58px; }
-
-      header h1 { font-size: 1.55rem; }
-
-      .brand-tagline {
-        margin-left: calc(0.69 * 1.55rem + 1px);
-        font-size: 0.82rem;
-        line-height: 1.35;
-      }
-
-      .menu-toggle {
-        display: block;
-        margin: 8px auto 0;
-      }
-
-      .nav-menu {
-        display: none;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 4px;
-        margin-top: 8px;
-      }
-
-      .nav-menu.active { display: flex; }
-
-      nav a {
-        width: 100%;
-        text-align: center;
-        padding: 9px;
-      }
-
-      .hero {
-        min-height: 68vh;
-        padding: 70px 20px;
-      }
-
-      .hero h2 { font-size: clamp(2rem, 8vw, 2.7rem); }
-
-      .hero p { font-size: 1rem; }
-
-      section { padding: 58px 20px; }
-
-      section h2 { font-size: 1.7rem; }
-    }
-
-    @media (max-width: 420px) {
-      .logo { height: 48px; }
-      header h1 { font-size: 1.3rem; }
-      .brand-tagline {
-        margin-left: calc(0.69 * 1.3rem + 1px);
-        font-size: 0.74rem;
-      }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
   </style>
 </head>
 
 <body>
-  <header>
-    <div class="header-inner">
+  <header class="site-header">
+    <div class="header-top">
       <img src="assets/logo.png" alt="Aurevion Tech logo" class="logo" />
       <div class="brand">
-        <h1>Aurevion Tech</h1>
-        <p class="brand-tagline">Engineering Motion and Powering Innovation</p>
+        <div class="brand-name">Aurevion Tech</div>
+        <div class="brand-tagline">Engineering Motion and Powering Innovation</div>
       </div>
     </div>
-
     <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-      <i class="fas fa-bars" aria-hidden="true"></i>
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
-
-    <nav class="nav-menu" aria-label="Main navigation">
-      <a href="#about">About Us</a>
-      <a href="#offerings">Our Offerings</a>
-      <a href="#industries">Industry Focus</a>
-      <a href="#model">Industries We Serve</a>
-      <a href="#why">Why Aurevion Tech?</a>
-      <a href="#vision">Vision</a>
-      <a href="#mission">Mission</a>
-      <a href="#committed-to">Commitment</a>
-      <a href="#contact">Get in Touch</a>
-    </nav>
+    <div class="nav-wrap">
+      <nav class="nav-menu" aria-label="Main navigation">
+        <a href="#about">About Us</a>
+        <a href="#solutions">Solutions</a>
+        <a href="#products">Product Range</a>
+        <a href="#industries">Industries</a>
+        <a href="#why-us">Why Aurevion</a>
+        <a href="#commitment">Our Commitment</a>
+        <a href="#contact">Get in Touch</a>
+      </nav>
+    </div>
   </header>
 
-  <!-- Home / Hero -->
-  <section class="hero">
-    <h2>Engineering Smarter Industries Through Automation and Energy Solutions</h2>
-    <p>
-      Delivering integrated solutions across Factory Automation, Power Transmission, IoT Integration,
-      Engineering Services and Solar Energy.
-      <span class="supporting-line">
-        We empower industries, businesses and homes with innovative technologies that enhance productivity,
-        operational efficiency, reliability and sustainability.
-      </span>
-    </p>
-    <a href="#contact" class="button">Get in Touch</a>
-  </section>
-
-  <!-- About -->
-  <section id="about">
-    <h2>About Aurevion Tech</h2>
-    <p><strong>Engineering Excellence. Technology Integration. Sustainable Growth.</strong></p>
-    <p>
-      AUREVION TECH is an engineering and technology solutions company delivering integrated solutions across
-      Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.
-    </p>
-    <p>
-      With a focus on innovation, engineering expertise and customer-centric solutions, we support industries
-      and businesses in improving operational performance, optimizing energy utilization and embracing digital
-      transformation.
-    </p>
-    <p>
-      From industrial drive systems and automation technologies to intelligent connectivity and rooftop solar
-      solutions, AUREVION TECH combines engineering capabilities with emerging technologies to deliver reliable,
-      efficient and sustainable solutions.
-    </p>
-    <p>
-      Our commitment is to empower customers through technology, engineering excellence and long-term value creation.
-    </p>
-  </section>
-
-  <!-- Offerings -->
-  <section id="offerings">
-    <h2>Our Core Solutions</h2>
-    <p class="section-intro">
-      Integrated products, services and engineering capabilities designed to support industrial and commercial needs.
-    </p>
-
-    <div class="cards">
-      <div class="card">
-        <h3><i class="fas fa-gears" aria-hidden="true"></i>Industrial Automation</h3>
-        <ul>
-          <li>PLC, HMI, SCADA, VFD, servo motors and servo drives</li>
-          <li>Motion control and positioning systems</li>
-          <li>Industrial control panels, automation system integration, machine automation and retrofit solutions</li>
-          <li>Industrial electrical engineering, commissioning and technical support</li>
-        </ul>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow">Engineering • Automation • Energy</div>
+        <h1 id="hero-title">Engineering Smarter Industries Through <span>Automation and Energy Solutions</span></h1>
+        <p class="hero-lead">Integrated engineering and technology solutions across Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.</p>
+        <p class="hero-support">We empower industries, businesses and homes with innovative technologies that enhance productivity, operational efficiency, reliability and sustainability.</p>
+        <a href="#contact" class="button">Get in Touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
+    </section>
 
-      <div class="card">
-        <h3><i class="fas fa-solar-panel" aria-hidden="true"></i>Solar Energy Solutions</h3>
-        <ul>
-          <li>Solar rooftop systems and residential solar</li>
-          <li>On-grid, off-grid and hybrid solar systems</li>
-          <li>Commercial and industrial solar, solar EPC and installation</li>
-          <li>PM Surya Ghar – Muft Bijli Yojana</li>
-        </ul>
+    <section id="about" class="content-section">
+      <div class="container about-grid">
+        <div class="about-copy">
+          <div class="section-kicker">Who we are</div>
+          <h2 class="section-title">About Aurevion Tech</h2>
+          <p class="about-motto">Engineering Excellence. Technology Integration. Sustainable Growth.</p>
+          <p><strong>Aurevion Tech</strong> is an engineering and technology solutions company delivering integrated systems across <strong>Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering, and Renewable Energy.</strong> Driven by innovation, deep engineering expertise, and a customer-centric approach, we help industries and businesses elevate operational performance, optimize energy utilization, and accelerate digital transformation.</p>
+          <p>We specialize in supplying <strong>new, factory-sealed components</strong> alongside <strong>active and hard-to-find obsolete or discontinued spare parts</strong> from leading global manufacturers. Our comprehensive portfolio supports diverse manufacturing sectors across automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy, and electrical control applications—including:</p>
+          <ul class="about-product-list">
+            <li><strong>Automation &amp; Control:</strong> PLCs, HMIs, Sensors, Limit Switches, Encoders, Timers, Relays, and Contactors</li>
+            <li><strong>Motion &amp; Drives:</strong> Variable Frequency Drives (VFDs), Servo Motors, Industrial Drives, and Power Modules</li>
+            <li><strong>Electrical &amp; Power Distribution:</strong> Circuit Breakers, Electrical Fuses, Power Supplies, Transducers, Terminal Blocks, and Electrical Measuring Instruments</li>
+          </ul>
+          <p>From industrial drive systems and custom control panels to intelligent IoT connectivity and rooftop solar solutions, Aurevion Tech combines proven engineering capabilities with emerging technologies to deliver reliable, efficient, and sustainable results.</p>
+          <p class="about-commitment"><strong>Our Commitment:</strong> Empowering customers through technology, engineering excellence, and long-term value creation.</p>
+        </div>
+
+        <aside class="about-aside">
+          <div class="aside-icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></div>
+          <h3>Engineering know-how. Product reach.</h3>
+          <p>Supporting industrial requirements with engineering solutions and access to components from leading global manufacturers.</p>
+          <ul class="supply-points">
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>New, factory-sealed components</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Active and hard-to-find spare parts</span></li>
+            <li><i class="fa-solid fa-check" aria-hidden="true"></i><span>Obsolete and discontinued components</span></li>
+          </ul>
+        </aside>
       </div>
+    </section>
 
-      <div class="card">
-        <h3><i class="fas fa-network-wired" aria-hidden="true"></i>IoT &amp; Digital Solutions</h3>
-        <ul>
-          <li>Industrial IoT integration, machine monitoring and remote monitoring solutions</li>
-          <li>Energy monitoring, smart sensors and connectivity</li>
-          <li>Industrial data acquisition and digital dashboards</li>
-          <li>Smart manufacturing and equipment performance monitoring</li>
-        </ul>
+    <section id="products" class="content-section soft-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Product capabilities</div>
+          <h2 class="section-title">Industrial Components &amp; Product Range</h2>
+          <p class="section-intro">A broad portfolio supporting automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy and electrical control applications.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card">
+            <div class="icon"><i class="fa-solid fa-sliders" aria-hidden="true"></i></div>
+            <h3>Automation &amp; Control</h3>
+            <p>PLCs, HMIs, sensors, limit switches, encoders, timers, relays and contactors.</p>
+          </article>
+          <article class="category-card">
+            <div class="icon"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i></div>
+            <h3>Motion &amp; Drives</h3>
+            <p>Variable Frequency Drives (VFDs), servo motors, industrial drives and power modules.</p>
+          </article>
+          <article class="category-card">
+            <div class="icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></div>
+            <h3>Electrical &amp; Power Distribution</h3>
+            <p>Circuit breakers, electrical fuses, power supplies, transducers, terminal blocks and electrical measuring instruments.</p>
+          </article>
+        </div>
       </div>
+    </section>
 
-      <div class="card">
-        <h3><i class="fas fa-industry" aria-hidden="true"></i>Power Transmission</h3>
-        <ul>
-          <li>Worm, helical and bevel-helical gearboxes, geared motors and brake motors</li>
-          <li>Precision planetary gearboxes, pulleys and sprockets</li>
-          <li>Servo gearboxes and industrial belts, including V-belts, timing belts and conveyor belts</li>
-          <li>Application-based drive selection</li>
-        </ul>
+    <section id="solutions" class="content-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">What we do</div>
+          <h2 class="section-title">Integrated Engineering Solutions</h2>
+          <p class="section-intro">From individual components to integrated systems, we bring together engineering capabilities and technology to address practical business and industrial needs.</p>
+        </div>
+        <div class="solution-grid">
+          <article class="solution-card">
+            <div class="solution-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></div>
+            <div>
+              <h3>Industrial Automation</h3>
+              <p>Automation products and system solutions to support control, productivity and process performance.</p>
+              <ul>
+                <li>PLC, HMI, SCADA, VFD and servo systems</li>
+                <li>Motion control, robotics and machine automation</li>
+                <li>Custom control panels and system integration</li>
+              </ul>
+            </div>
+          </article>
+          <article class="solution-card">
+            <div class="solution-icon"><i class="fa-solid fa-gears" aria-hidden="true"></i></div>
+            <div>
+              <h3>Power Transmission</h3>
+              <p>Drive and motion components selected to support dependable industrial equipment operation.</p>
+              <ul>
+                <li>Gearboxes, geared motors and brake motors</li>
+                <li>Couplings, bearings, pulleys and sprockets</li>
+                <li>Servo gearboxes and industrial belts</li>
+              </ul>
+            </div>
+          </article>
+          <article class="solution-card">
+            <div class="solution-icon"><i class="fa-solid fa-network-wired" aria-hidden="true"></i></div>
+            <div>
+              <h3>IoT &amp; Digital Integration</h3>
+              <p>Connected technologies that help make equipment and operational information more accessible.</p>
+              <ul>
+                <li>Industrial IoT and machine monitoring</li>
+                <li>Energy monitoring and smart sensors</li>
+                <li>Data acquisition and digital dashboards</li>
+              </ul>
+            </div>
+          </article>
+          <article class="solution-card">
+            <div class="solution-icon"><i class="fa-solid fa-solar-panel" aria-hidden="true"></i></div>
+            <div>
+              <h3>Electrical Engineering &amp; Renewable Energy</h3>
+              <p>Engineering and energy solutions for industrial, commercial and residential requirements.</p>
+              <ul>
+                <li>Electrical engineering and control panels</li>
+                <li>Rooftop solar and renewable energy solutions</li>
+                <li>Energy utilization and efficiency support</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Industry Focus -->
-  <section id="industries">
-    <h2>Industry Focus</h2>
-    <div class="industries">
-      <div class="industry">
-        <i class="fas fa-industry" aria-hidden="true"></i>
-        Manufacturing &amp; Processing
+    <section id="industries" class="content-section soft-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Where we add value</div>
+          <h2 class="section-title">Industries We Support</h2>
+          <p class="section-intro">Our product portfolio and engineering capabilities support a wide range of industrial and infrastructure applications.</p>
+        </div>
+        <div class="industry-grid">
+          <div class="industry-card"><i class="fa-solid fa-industry" aria-hidden="true"></i><div><strong>Manufacturing &amp; Processing</strong><span>Industrial production and process applications</span></div></div>
+          <div class="industry-card"><i class="fa-solid fa-building" aria-hidden="true"></i><div><strong>Infrastructure &amp; Utilities</strong><span>Infrastructure and utility operations</span></div></div>
+          <div class="industry-card"><i class="fa-solid fa-plug-circle-bolt" aria-hidden="true"></i><div><strong>Energy &amp; Power Systems</strong><span>Electrical and energy-related applications</span></div></div>
+        </div>
+        <div class="sectors">
+          <h3>Applications across sectors</h3>
+          <p>Cement · Material Handling · Manufacturing · OEMs · Packaging · Textile · Logistics · Process Industries · Infrastructure · Commercial Buildings · Renewable Energy</p>
+        </div>
       </div>
-      <div class="industry">
-        <i class="fas fa-building" aria-hidden="true"></i>
-        Infrastructure &amp; Utilities
+    </section>
+
+    <section id="why-us" class="content-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">The Aurevion approach</div>
+          <h2 class="section-title">Why Work With Aurevion Tech?</h2>
+          <p class="section-intro">A customer-focused approach built around engineering understanding, product availability and practical technology integration.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-item"><h3>Integrated Capabilities</h3><p>Industrial automation, power transmission, IoT, electrical engineering and renewable energy in one solutions portfolio.</p></article>
+          <article class="why-item"><h3>Product Sourcing</h3><p>New factory-sealed components alongside active, hard-to-find, obsolete and discontinued spare parts.</p></article>
+          <article class="why-item"><h3>Engineering Focus</h3><p>Solutions guided by equipment requirements, application needs and operational objectives.</p></article>
+          <article class="why-item"><h3>Customer-Centric Approach</h3><p>Focused on understanding customer requirements and identifying suitable products and solutions.</p></article>
+          <article class="why-item"><h3>Technology Integration</h3><p>Combining proven engineering capabilities with emerging technologies and intelligent connectivity.</p></article>
+          <article class="why-item"><h3>Long-Term Value</h3><p>Committed to reliability, operational efficiency, energy utilization and sustainable outcomes.</p></article>
+        </div>
       </div>
-      <div class="industry">
-        <i class="fas fa-bolt" aria-hidden="true"></i>
-        Energy &amp; Power Systems
+    </section>
+
+    <section id="commitment" class="content-section">
+      <div class="container">
+        <div class="commitment">
+          <div class="commitment-copy">
+            <div class="section-kicker">Our commitment</div>
+            <h2>Engineering value that moves your business forward.</h2>
+            <p>Empowering customers through technology, engineering excellence, and long-term value creation.</p>
+          </div>
+          <a href="#contact" class="button">Let’s Connect <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Industries Served -->
-  <section id="model">
-    <h2>Industries We Serve</h2>
-    <div class="model">
-      <p>
-        We cater to a wide range of industrial and commercial sectors through our integrated engineering,
-        automation, power transmission, digital and renewable energy capabilities.
-      </p>
-      <p class="sector-list">
-        Cement | Material Handling | Manufacturing | OEMs | Packaging | Textile | Logistics |
-        Process Industries | Infrastructure | Commercial Buildings | Renewable Energy
-      </p>
-    </div>
-  </section>
+    <section id="contact" class="content-section contact-section">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <div class="section-kicker">Start a conversation</div>
+          <h2 class="section-title">Get in Touch</h2>
+          <p>Looking for an industrial component, an engineering solution or a technology partner for your next project? Contact Aurevion Tech to discuss your requirements.</p>
+        </div>
+        <div class="contact-panel">
+          <div class="contact-row"><i class="fa-solid fa-envelope" aria-hidden="true"></i><div><strong>Email</strong><span><a href="mailto:aureviontech@gmail.com">aureviontech@gmail.com</a><br /><a href="mailto:info@aureviontech.com">info@aureviontech.com</a></span></div></div>
+          <div class="contact-row"><i class="fa-solid fa-phone" aria-hidden="true"></i><div><strong>Phone</strong><span><a href="tel:+919538325893">+91 9538325893</a></span></div></div>
+          <div class="contact-row"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><div><strong>Location</strong><span>Salem, Tamil Nadu, India</span></div></div>
+          <div class="contact-row"><i class="fa-solid fa-globe" aria-hidden="true"></i><div><strong>Website</strong><span><a href="https://www.aureviontech.com" target="_blank" rel="noopener noreferrer">www.aureviontech.com</a></span></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <!-- Why Choose Us -->
-  <section id="why">
-    <h2>Why Choose Aurevion Tech?</h2>
-    <p class="supporting-heading">Technology. Reliability. Innovation.</p>
-    <ul class="benefits">
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Integrated Engineering Solutions</strong> – Automation, power transmission, digital technologies and renewable energy under one engineering-focused brand.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Application-Oriented Expertise</strong> – Solutions aligned with equipment requirements, operational conditions and customer objectives.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Technology &amp; Innovation</strong> – Adopting modern engineering technologies, intelligent automation and renewable energy solutions.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Customer-Centric Approach</strong> – Focused on understanding requirements and delivering practical, customized solutions.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Reliable Technical Support</strong> – Engineering guidance, product selection, installation coordination and technical assistance.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Sustainability &amp; Efficiency</strong> – Supporting energy efficiency, improved productivity and sustainable technology adoption.</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i><strong>Multiple Brands. One Trusted Partner.</strong></li>
-    </ul>
-  </section>
-
-  <!-- Vision -->
-  <section id="vision">
-    <h2>Our Vision</h2>
-    <div class="statement">
-      To be a trusted global leader in industrial automation and power transmission solutions,
-      empowering industries to achieve precision, performance and sustainability through innovation
-      and intelligent engineering.
-    </div>
-  </section>
-
-  <!-- Mission -->
-  <section id="mission">
-    <h2>Our Mission</h2>
-    <div class="statement">
-      Our mission is to engineer motion and power innovation by delivering customized, high-quality
-      automation, control and power transmission solutions.
-    </div>
-  </section>
-
-  <!-- Commitment -->
-  <section id="committed-to">
-    <h2>Our Commitment</h2>
-    <ul class="benefits">
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Enhancing industrial efficiency and productivity</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Delivering tailored solutions for unique operational needs</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Building long-term partnerships based on trust</li>
-      <li><i class="fas fa-check-circle" aria-hidden="true"></i>Supporting sustainability and energy efficiency</li>
-    </ul>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <h2>Get in Touch</h2>
-    <p class="section-intro">
-      Have a project in mind or need help choosing the right engineering solution? Get in touch with our team.
-    </p>
-    <div class="contact-details">
-      <p><i class="fas fa-envelope" aria-hidden="true"></i>Email:
-        <a href="mailto:aureviontech@gmail.com">aureviontech@gmail.com</a>,
-        <a href="mailto:info@aureviontech.com">info@aureviontech.com</a>
-      </p>
-      <p><i class="fas fa-phone" aria-hidden="true"></i>Mobile: <a href="tel:+919538325893">+91 9538325893</a></p>
-      <p><i class="fas fa-location-dot" aria-hidden="true"></i>Location: Salem, Tamil Nadu, India</p>
-      <p><i class="fas fa-globe" aria-hidden="true"></i>Website:
-        <a href="https://www.aureviontech.com" target="_blank" rel="noopener noreferrer">www.aureviontech.com</a>
-      </p>
-    </div>
-  </section>
-
-  <footer>
-    <p>&copy; 2026 Aurevion Tech. All rights reserved.</p>
-  </footer>
+  <footer><p>© 2026 <strong>Aurevion Tech</strong>. All rights reserved.</p></footer>
 
   <script>
-    // Reveal sections as they enter the viewport.
-    const sections = document.querySelectorAll("section");
-
-    if ("IntersectionObserver" in window) {
-      const observer = new IntersectionObserver((entries, currentObserver) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            currentObserver.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.08 });
-
-      sections.forEach(section => observer.observe(section));
-    } else {
-      sections.forEach(section => section.classList.add("visible"));
-    }
-
-    // Mobile navigation toggle and close menu after selecting a section.
     const toggleBtn = document.querySelector(".menu-toggle");
     const navMenu = document.querySelector(".nav-menu");
 
     toggleBtn.addEventListener("click", () => {
-      const isExpanded = toggleBtn.getAttribute("aria-expanded") === "true";
-      toggleBtn.setAttribute("aria-expanded", String(!isExpanded));
+      const expanded = toggleBtn.getAttribute("aria-expanded") === "true";
+      toggleBtn.setAttribute("aria-expanded", String(!expanded));
       navMenu.classList.toggle("active");
+      toggleBtn.innerHTML = navMenu.classList.contains("active")
+        ? '<i class="fa-solid fa-xmark" aria-hidden="true"></i>'
+        : '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
     });
 
     navMenu.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navMenu.classList.remove("active");
         toggleBtn.setAttribute("aria-expanded", "false");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-bars" aria-hidden="true"></i>';
       });
     });
   </script>
