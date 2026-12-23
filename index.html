@@ -295,6 +295,59 @@
     .solution-card ul { margin: 10px 0 0 18px; color: #59697b; font-size: .9rem; }
     .solution-card li { margin-bottom: 5px; }
 
+
+    /* Solar solutions */
+    .solar-section { background: #f6f8fb; }
+    .solar-feature-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px; margin-top: 34px;
+    }
+    .solar-feature {
+      overflow: hidden; background: #fff; border: 1px solid var(--line);
+      border-radius: 8px; box-shadow: 0 12px 32px rgba(16,31,51,.06);
+    }
+    .solar-feature img {
+      display: block; width: 100%; height: 245px; object-fit: cover;
+    }
+    .solar-feature-copy { padding: 25px 26px 27px; }
+    .solar-feature h3 {
+      font: 800 1.28rem "Manrope", sans-serif; color: var(--navy);
+      margin-bottom: 9px;
+    }
+    .solar-feature p { color: var(--muted); font-size: .94rem; }
+    .solar-spec {
+      display: inline-block; margin: 13px 0 5px; padding: 6px 11px;
+      color: #74551d; background: #fbf4e5; border-radius: 4px;
+      font-size: .82rem; font-weight: 800;
+    }
+    .solar-feature ul {
+      margin: 12px 0 0 18px; color: #59697b; font-size: .9rem;
+    }
+    .solar-feature li { margin: 5px 0; }
+    .solar-support-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px; margin-top: 22px;
+    }
+    .solar-support-card {
+      padding: 22px; background: #fff; border: 1px solid var(--line);
+      border-radius: 7px;
+    }
+    .solar-support-card .icon {
+      width: 43px; height: 43px; display: grid; place-items: center;
+      color: var(--navy); background: #f6edda; border-radius: 6px;
+      margin-bottom: 13px;
+    }
+    .solar-support-card h3 {
+      color: var(--navy); font: 800 1rem "Manrope", sans-serif;
+      margin-bottom: 7px;
+    }
+    .solar-support-card p { color: var(--muted); font-size: .89rem; }
+    .solar-note {
+      margin-top: 22px; padding: 17px 20px; border-left: 3px solid var(--gold);
+      background: #fbf7ed; color: #5e6875; font-size: .88rem;
+    }
+    .solar-cta { margin-top: 25px; }
+
     /* Industry strip */
     .industry-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
@@ -356,6 +409,8 @@
 
     @media (max-width: 900px) {
       .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .solar-feature-grid { grid-template-columns: 1fr; }
+      .solar-support-grid { grid-template-columns: repeat(2, 1fr); }
       .category-grid { grid-template-columns: repeat(2, 1fr); }
       .why-grid { grid-template-columns: repeat(2, 1fr); }
       .hero { min-height: 580px; }
@@ -374,7 +429,7 @@
       .hero-content { padding: 75px 0 82px; }
       .hero h1 { letter-spacing: -1.2px; }
       section.content-section { padding: 66px 0; }
-      .solution-grid, .industry-grid, .contact-grid { grid-template-columns: 1fr; }
+      .solution-grid, .industry-grid, .contact-grid, .solar-support-grid { grid-template-columns: 1fr; }
       .commitment { padding: 34px 27px; }
     }
     @media (max-width: 520px) {
@@ -413,6 +468,7 @@
         <a href="#about">About Us</a>
         <a href="#solutions">Solutions</a>
         <a href="#products">Product Range</a>
+        <a href="#solar">Solar Solutions</a>
         <a href="#industries">Industries</a>
         <a href="#why-us">Why Aurevion</a>
         <a href="#commitment">Our Commitment</a>
@@ -540,11 +596,124 @@
               <p>Engineering and energy solutions for industrial, commercial and residential requirements.</p>
               <ul>
                 <li>Electrical engineering and control panels</li>
-                <li>Rooftop solar and renewable energy solutions</li>
+                <li><a href="#solar" style="color:inherit;text-decoration:underline;text-decoration-color:#d7ad55;">Residential, commercial and industrial solar solutions</a></li>
                 <li>Energy utilization and efficiency support</li>
               </ul>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="solar" class="content-section solar-section">
+      <div class="container">
+        <div class="section-heading">
+          <div class="section-kicker">Renewable energy portfolio</div>
+          <h2 class="section-title">Solar Solutions for Homes, Businesses &amp; Industry</h2>
+          <p class="section-intro">Aurevion Tech’s solar portfolio spans residential rooftop systems, commercial and industrial PV, agricultural pumping, solar water heating and energy-storage applications. System selection and project economics are assessed against the site, energy use and applicable regulations.</p>
+        </div>
+
+        <div class="solar-feature-grid">
+          <article class="solar-feature">
+            <img src="assets/solar-residential.webp" alt="Residential rooftop solar photovoltaic panels" loading="lazy" />
+            <div class="solar-feature-copy">
+              <h3>Residential Solar &amp; PM Surya Ghar</h3>
+              <p>Grid-connected rooftop PV options for eligible residential electricity consumers, with system sizing based on household consumption and available roof area.</p>
+              <span class="solar-spec">Typical system options: 1–10 kW</span>
+              <ul>
+                <li>1, 2 and 3 kW systems, with larger 4–10 kW options</li>
+                <li>Grid-connected PV with applicable metering and commissioning process</li>
+                <li>DCR / ALMM-compliant modules where scheme rules require</li>
+                <li>Central CFA and any Tamil Nadu top-up are subject to eligibility and current portal conditions</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="solar-feature">
+            <img src="assets/solar-commercial.webp" alt="Solar photovoltaic panels installed on a commercial building rooftop" loading="lazy" />
+            <div class="solar-feature-copy">
+              <h3>Commercial Solar</h3>
+              <p>Rooftop PV solutions for facilities looking to make better use of daytime solar generation and manage electricity costs.</p>
+              <span class="solar-spec">Catalogue planning range: 10–100 kWp</span>
+              <ul>
+                <li>Offices, hotels, hospitals, schools and commercial buildings</li>
+                <li>Three-phase string inverters, AC/DC protection and monitoring</li>
+                <li>Electricity-bill analysis, load review and roof assessment</li>
+                <li>Net feed-in arrangements depend on connection type and applicable DISCOM rules</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="solar-feature">
+            <img src="assets/solar-industrial.webp" alt="Industrial rooftop solar panels across a manufacturing facility" loading="lazy" />
+            <div class="solar-feature-copy">
+              <h3>Industrial Solar</h3>
+              <p>Rooftop PV concepts for manufacturing plants and warehouses, developed around operating hours, demand profile, sanctioned load and roof conditions.</p>
+              <span class="solar-spec">Catalogue planning range: 10–100 kWp</span>
+              <ul>
+                <li>Manufacturing plants, warehouses and process facilities</li>
+                <li>Structural assessment, single-line diagram and protection design</li>
+                <li>Monitoring, approvals and commissioning coordination</li>
+                <li>Project economics depend on tariff, consumption profile and applicable regulations</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="solar-feature">
+            <img src="assets/solar-residential.webp" alt="Rooftop solar installation illustrating hybrid solar and battery options" loading="lazy" />
+            <div class="solar-feature-copy">
+              <h3>Hybrid Solar &amp; Battery Storage</h3>
+              <p>Solar self-consumption combined with battery storage for selected essential loads and sites that need additional continuity during grid interruptions.</p>
+              <span class="solar-spec">Catalogue options: 3–5 kW hybrid / 5–20 kWh storage</span>
+              <ul>
+                <li>Hybrid inverter and rooftop PV integration</li>
+                <li>LiFePO4 battery options with BMS and protection</li>
+                <li>Essential-load distribution and system monitoring</li>
+                <li>Backup duration depends on usable capacity and connected loads</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="solar-support-grid">
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-faucet-drip" aria-hidden="true"></i></div>
+            <h3>Solar Agricultural Pumps</h3>
+            <p>3 HP, 5 HP and 7.5 HP pump options for irrigation and water management, selected according to head, discharge and site requirements.</p>
+          </article>
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-temperature-high" aria-hidden="true"></i></div>
+            <h3>Solar Water Heating</h3>
+            <p>Domestic 100–200 LPD and commercial 500–1,000 LPD solar thermal systems for homes, apartments, hostels, hotels, hospitals and dairies.</p>
+          </article>
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i></div>
+            <h3>Solar Street &amp; Area Lighting</h3>
+            <p>Integrated LED luminaire, PV module, battery, controller and pole packages for suitable outdoor lighting applications.</p>
+          </article>
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-charging-station" aria-hidden="true"></i></div>
+            <h3>Solar EV Charging</h3>
+            <p>3.3, 7.4 and 11 kW AC charging options with PV integration and load-management considerations.</p>
+          </article>
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-warehouse" aria-hidden="true"></i></div>
+            <h3>Solar-Assisted Cold Rooms</h3>
+            <p>PV and grid/hybrid supply concepts integrated with refrigeration and insulated storage for agricultural and food-processing needs.</p>
+          </article>
+          <article class="solar-support-card">
+            <div class="icon"><i class="fa-solid fa-seedling" aria-hidden="true"></i></div>
+            <h3>Solar Crop Dryers &amp; Farm Packages</h3>
+            <p>Direct or indirect solar drying solutions, plus potential combinations of solar pumping, filtration and drip irrigation.</p>
+          </article>
+        </div>
+
+        <div class="solar-note">
+          <strong>Subsidy and commercial terms:</strong> Scheme support is eligibility-dependent and can change. PM Surya Ghar residential CFA, Tamil Nadu support, PM-KUSUM / state pump assistance and vendor requirements must be checked against the latest official notices and live portals before a quotation or customer commitment. Residential CFA does not apply to commercial or industrial connections. Indicative catalogue prices are planning references only; final pricing follows site assessment and a project-specific quotation.
+        </div>
+        <div class="solar-cta">
+          <a href="#contact" class="button">Discuss a Solar Project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
