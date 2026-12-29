@@ -9,7 +9,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <style>
@@ -1371,6 +1371,147 @@
     }
     .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+    html[lang="ta"] body {
+      font-family: "Noto Sans Tamil", "DM Sans", "Segoe UI", sans-serif;
+    }
+    html[lang="ta"] h1, html[lang="ta"] h2, html[lang="ta"] h3, html[lang="ta"] h4, html[lang="ta"] .brand-name {
+      font-family: "Noto Sans Tamil", "Manrope", "Segoe UI", sans-serif;
+      letter-spacing: 0;
+    }
+
+    /* Language Toggle (EN | தமிழ்) */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 999px;
+      padding: 2px;
+      background: rgba(255,255,255,.06);
+      margin-left: 6px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,.82);
+      font-size: .74rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: background .18s ease, color .18s ease;
+      white-space: nowrap;
+    }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy-deep);
+    }
+
+    /* Nameplate Photo WhatsApp Prompt */
+    .nameplate-tip {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: rgba(22, 163, 74, .14);
+      border: 1px solid rgba(74, 222, 128, .42);
+      border-radius: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .nameplate-tip p {
+      font-size: .83rem;
+      color: rgba(236, 253, 245, .94);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .nameplate-tip strong { color: #86efac; }
+    .nameplate-tip .btn { align-self: flex-start; }
+
+    /* 4-Step How Solar Works Timeline */
+    .solar-steps-wrap {
+      margin: 0 0 38px;
+      padding: 28px 26px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+    .solar-steps-head {
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .solar-steps-head h3 {
+      font-family: "Manrope", sans-serif;
+      color: var(--navy);
+      font-size: 1.32rem;
+      line-height: 1.25;
+    }
+    .solar-steps-head p {
+      color: var(--muted);
+      font-size: .9rem;
+      max-width: 560px;
+    }
+    .solar-steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .solar-step-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-top: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 18px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .solar-step-num {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Manrope", sans-serif;
+      font-size: .74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--gold-dark);
+    }
+    .solar-step-icon {
+      width: 36px; height: 36px;
+      display: grid; place-items: center;
+      border-radius: 6px;
+      background: var(--navy);
+      color: var(--gold-bright);
+      font-size: .98rem;
+      margin: 2px 0;
+    }
+    .solar-step-card h4 {
+      font-family: "Manrope", sans-serif;
+      font-size: .98rem;
+      color: var(--navy);
+      line-height: 1.32;
+    }
+    .solar-step-card p {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 1024px) {
+      .solar-steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .solar-steps-grid { grid-template-columns: 1fr; }
+      .solar-steps-wrap { padding: 20px 16px; }
+      .nameplate-tip .btn { width: 100%; }
+    }
+
     /* Responsive */
     @media (max-width: 1024px) {
       .slab-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1394,7 +1535,7 @@
       .menu-controls { display: flex; }
       .menu-toggle { display: inline-flex; }
       .nav-bar { display: block; width: 100%; min-height: 0; }
-      .nav-bar .rfq-trigger { display: none; }
+      .nav-bar .rfq-trigger, .nav-bar .lang-switch { display: none; }
       .nav-menu { display: none; flex-direction: column; align-items: stretch; gap: 0; padding: 6px 16px 13px; }
       .nav-menu.active { display: flex; }
       .nav-menu a { text-align: center; padding: 10px; }
@@ -1438,34 +1579,42 @@
       <img src="assets/logo.png" alt="Aurevion Tech logo" class="logo" />
       <div class="brand">
         <div class="brand-name">Aurevion Tech</div>
-        <div class="brand-tagline">Engineering Motion and Powering Innovation</div>
+        <div class="brand-tagline" data-i18n="tagline">Engineering Motion and Powering Innovation</div>
       </div>
     </div>
     <div class="menu-controls">
       <button class="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
+      <div class="lang-switch" role="group" aria-label="Language switch">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+      </div>
       <button type="button" class="rfq-trigger" data-open-rfq aria-label="Open Quote Basket">
         <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
-        <span>Quote Basket</span>
+        <span data-i18n="nav_basket">Quote Basket</span>
         <span class="rfq-badge" data-rfq-count>0</span>
       </button>
     </div>
     <div class="nav-wrap">
       <div class="nav-bar">
         <nav class="nav-menu" aria-label="Main navigation">
-          <a href="#about">About Us</a>
-          <a href="#products">Product Range</a>
-          <a href="#solutions">Solutions</a>
-          <a href="#solar">Solar Calculator</a>
-          <a href="#industries">Industries</a>
-          <a href="#why-us">Why Aurevion</a>
-          <a href="#commitment">Our Commitment</a>
-          <a href="#contact">Get in Touch</a>
+          <a href="#about" data-i18n="nav_about">About Us</a>
+          <a href="#products" data-i18n="nav_products">Product Range</a>
+          <a href="#solutions" data-i18n="nav_solutions">Solutions</a>
+          <a href="#solar" data-i18n="nav_solar">Solar Calculator</a>
+          <a href="#industries" data-i18n="nav_industries">Industries</a>
+          <a href="#why-us" data-i18n="nav_why">Why Aurevion</a>
+          <a href="#commitment" data-i18n="nav_commitment">Our Commitment</a>
+          <a href="#contact" data-i18n="nav_contact">Get in Touch</a>
         </nav>
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+        </div>
         <button type="button" class="rfq-trigger" data-open-rfq aria-label="Open Quote Basket">
           <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
-          <span>Quote Basket</span>
+          <span data-i18n="nav_basket">Quote Basket</span>
           <span class="rfq-badge" data-rfq-count>0</span>
         </button>
       </div>
@@ -1476,14 +1625,14 @@
     <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-content">
-        <div class="eyebrow">Engineering • Automation • Energy</div>
-        <h1 id="hero-title">Engineering Smarter Industries Through <span>Automation and Energy Solutions</span></h1>
-        <p class="hero-lead">Integrated engineering and technology solutions across Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.</p>
-        <p class="hero-support">We empower industries, businesses and homes with innovative technologies that enhance productivity, operational efficiency, reliability and sustainability.</p>
+        <div class="eyebrow" data-i18n="hero_eyebrow">Engineering • Automation • Energy</div>
+        <h1 id="hero-title" data-i18n-html="hero_title">Engineering Smarter Industries Through <span>Automation and Energy Solutions</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Integrated engineering and technology solutions across Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.</p>
+        <p class="hero-support" data-i18n="hero_support">We empower industries, businesses and homes with innovative technologies that enhance productivity, operational efficiency, reliability and sustainability.</p>
         <div class="hero-actions">
-          <a href="#solar" class="button"><i class="fa-solid fa-solar-panel" aria-hidden="true"></i> Solar Subsidy Calculator</a>
-          <a href="#products" class="btn btn-outline-light"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Browse Product Range</a>
-          <a href="#contact" class="btn btn-outline-light">Get in Touch <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a href="#solar" class="button"><i class="fa-solid fa-solar-panel" aria-hidden="true"></i> <span data-i18n="hero_cta_solar">Solar Subsidy Calculator</span></a>
+          <a href="#products" class="btn btn-outline-light"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> <span data-i18n="hero_cta_products">Browse Product Range</span></a>
+          <a href="#contact" class="btn btn-outline-light"><span data-i18n="hero_cta_contact">Get in Touch</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -1492,8 +1641,8 @@
     <section id="about" class="content-section">
       <div class="container about-grid">
         <div class="about-copy">
-          <div class="section-kicker">Who we are</div>
-          <h2 class="section-title">About Aurevion Tech</h2>
+          <div class="section-kicker" data-i18n="about_kicker">Who we are</div>
+          <h2 class="section-title" data-i18n="about_title">About Aurevion Tech</h2>
           <p class="about-motto">Engineering Excellence. Technology Integration. Sustainable Growth.</p>
           <p><strong>Aurevion Tech</strong> is an engineering and technology solutions company delivering integrated systems across <strong>Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering, and Renewable Energy.</strong> Driven by innovation, deep engineering expertise, and a customer-centric approach, we help industries and businesses elevate operational performance, optimize energy utilization, and accelerate digital transformation.</p>
           <p>We specialize in supplying <strong>new, factory-sealed components</strong> alongside <strong>active and hard-to-find obsolete or discontinued spare parts</strong> from leading global manufacturers. Our comprehensive portfolio supports diverse manufacturing sectors across automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy, and electrical control applications—including:</p>
@@ -1523,26 +1672,26 @@
     <section id="products" class="content-section soft-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">Product capabilities &amp; spares finder</div>
-          <h2 class="section-title">Industrial Components &amp; Product Range</h2>
-          <p class="section-intro">Search and filter our multi-brand portfolio supporting automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy and electrical control applications. Select items to build an instant quote request via email or WhatsApp.</p>
+          <div class="section-kicker" data-i18n="prod_kicker">Product capabilities &amp; spares finder</div>
+          <h2 class="section-title" data-i18n="prod_title">Industrial Components &amp; Product Range</h2>
+          <p class="section-intro" data-i18n="prod_intro">Search and filter our multi-brand portfolio supporting automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy and electrical control applications. Select items to build an instant quote request via email or WhatsApp.</p>
         </div>
 
         <div class="catalog-toolbar">
           <div class="toolbar-top">
             <div class="search-wrap">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-              <input id="catalogSearch" class="search-input" type="search" placeholder="Search PLCs, VFDs, servo, gearbox, encoder, obsolete, solar, IoT..." aria-label="Search industrial products" />
+              <input id="catalogSearch" class="search-input" type="search" data-i18n-placeholder="prod_search_ph" placeholder="Search PLCs, VFDs, servo, gearbox, encoder, obsolete, solar, IoT..." aria-label="Search industrial products" />
             </div>
 
             <select id="availabilityFilter" class="status-select" aria-label="Filter by availability">
-              <option value="all">All Stock Types</option>
-              <option value="active">Factory-Sealed / Active</option>
-              <option value="obsolete">Obsolete / Hard-to-Find</option>
+              <option value="all" data-i18n="stock_all">All Stock Types</option>
+              <option value="active" data-i18n="stock_active">Factory-Sealed / Active</option>
+              <option value="obsolete" data-i18n="stock_obsolete">Obsolete / Hard-to-Find</option>
             </select>
 
             <button class="btn btn-outline-navy btn-sm" id="resetFiltersBtn" type="button">
-              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Reset
+              <i class="fa-solid fa-rotate-left" aria-hidden="true"></i> <span data-i18n="btn_reset">Reset</span>
             </button>
           </div>
 
@@ -1551,7 +1700,7 @@
 
         <div class="catalog-meta">
           <span id="catalogCount">Showing all product groups</span>
-          <span>Click <strong>+ Add to Quote</strong> to collect items, or open any card's <strong>Specs</strong> to send a direct request.</span>
+          <span data-i18n-html="prod_meta_hint">Click <strong>+ Add to Quote</strong> to collect items, or open any card's <strong>Specs</strong> to send a direct request.</span>
         </div>
 
         <div class="catalog-grid" id="catalogGrid"></div>
@@ -1559,15 +1708,21 @@
         <!-- Custom Obsolete / Hard-to-Find Part Request -->
         <div class="obsolete-box" id="obsoleteFinder">
           <div>
-            <div class="section-kicker">Zero-Downtime Support</div>
-            <h3>Need an Obsolete or Discontinued Part Number?</h3>
-            <p>Enter any OEM part number, brand, or rating—automation, electronic, pneumatic, hydraulic, robotics, or electrical—and add it directly to your Quote Basket for global sourcing via email or WhatsApp.</p>
+            <div class="section-kicker" data-i18n="obs_kicker">Zero-Downtime Support</div>
+            <h3 data-i18n="obs_title">Need an Obsolete or Discontinued Part Number?</h3>
+            <p data-i18n="obs_desc">Enter any OEM part number, brand, or rating—automation, electronic, pneumatic, hydraulic, robotics, or electrical—and add it directly to your Quote Basket for global sourcing via email or WhatsApp.</p>
+            <div class="nameplate-tip">
+              <p data-i18n-html="nameplate_text"><strong>Not sure of the exact revision code?</strong> Snap a clear phone photo of the machine's <strong>nameplate sticker</strong> (PLC, VFD, servo motor, or gearbox label) and send it on WhatsApp—we'll identify and quote the exact match fast.</p>
+              <a class="btn btn-whatsapp btn-sm" id="nameplateWaBtn" href="https://wa.me/919538325893?text=Hello%20Aurevion%20Tech%2C%20I%20am%20sharing%20a%20nameplate%20photo%20of%20a%20component%20I%20need%20to%20source." target="_blank" rel="noopener noreferrer">
+                <i class="fa-solid fa-camera" aria-hidden="true"></i> <span data-i18n="nameplate_btn">Send Nameplate Photo on WhatsApp</span>
+              </a>
+            </div>
           </div>
           <form class="obsolete-form" id="obsoleteForm">
-            <input type="text" id="obsPartNo" placeholder="Part number / Model (e.g. 6ES7...)" aria-label="Part number or model" required />
-            <input type="text" id="obsBrand" placeholder="Brand / OEM (e.g. Siemens, ABB, Omron)" aria-label="Brand or OEM" />
-            <input type="text" id="obsNotes" class="full" placeholder="Quantity, urgency, or machine application notes (optional)" aria-label="Notes" />
-            <button type="submit" class="btn btn-gold full"><i class="fa-solid fa-plus" aria-hidden="true"></i> Add Custom Part to Quote Basket</button>
+            <input type="text" id="obsPartNo" data-i18n-placeholder="obs_ph_part" placeholder="Part number / Model (e.g. 6ES7...)" aria-label="Part number or model" required />
+            <input type="text" id="obsBrand" data-i18n-placeholder="obs_ph_brand" placeholder="Brand / OEM (e.g. Siemens, ABB, Omron)" aria-label="Brand or OEM" />
+            <input type="text" id="obsNotes" class="full" data-i18n-placeholder="obs_ph_notes" placeholder="Quantity, urgency, or machine application notes (optional)" aria-label="Notes" />
+            <button type="submit" class="btn btn-gold full"><i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="obs_btn_add">Add Custom Part to Quote Basket</span></button>
           </form>
         </div>
       </div>
@@ -1577,9 +1732,9 @@
     <section id="solutions" class="content-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">What we do</div>
-          <h2 class="section-title">Integrated Engineering Solutions</h2>
-          <p class="section-intro">From individual components to integrated systems, we bring together engineering capabilities and technology to address practical business and industrial needs.</p>
+          <div class="section-kicker" data-i18n="sol_kicker">What we do</div>
+          <h2 class="section-title" data-i18n="sol_title">Integrated Engineering Solutions</h2>
+          <p class="section-intro" data-i18n="sol_intro">From individual components to integrated systems, we bring together engineering capabilities and technology to address practical business and industrial needs.</p>
         </div>
         <div class="solution-grid">
           <article class="solution-card">
@@ -1638,9 +1793,9 @@
     <section id="solar" class="content-section solar-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">Renewable energy portfolio &amp; PM Surya Ghar EPC</div>
-          <h2 class="section-title">Solar Solutions &amp; Subsidy Calculator</h2>
-          <p class="section-intro">Estimate your rooftop solar size, indicative subsidy or tax benefit, annual savings, and payback period. Then send your calculated summary and any selected products directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong>.</p>
+          <div class="section-kicker" data-i18n="solar_kicker">Renewable energy portfolio &amp; PM Surya Ghar EPC</div>
+          <h2 class="section-title" data-i18n="solar_title">Solar Solutions &amp; Subsidy Calculator</h2>
+          <p class="section-intro" data-i18n-html="solar_intro">Estimate your rooftop solar size, indicative subsidy or tax benefit, annual savings, and payback period. Then send your calculated summary and any selected products directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong>.</p>
         </div>
 
         <!-- Subsidy Slab Selector Cards -->
@@ -1650,13 +1805,13 @@
         <div class="calc-shell" id="solarCalcShell" aria-label="Interactive Solar Savings and Subsidy Calculator">
           <div class="calc-header">
             <div>
-              <h3>Interactive Solar Sizing &amp; Savings Estimator</h3>
-              <p>Indicative South India rooftop planning model (~4.2 kWh / kWp / day). Click a slab above or adjust the sliders below.</p>
+              <h3 data-i18n="calc_heading">Interactive Solar Sizing &amp; Savings Estimator</h3>
+              <p data-i18n="calc_sub">Indicative South India rooftop planning model (~4.2 kWh / kWp / day). Click a slab above or adjust the sliders below.</p>
             </div>
             <div class="mode-switch" role="group" aria-label="Solar customer type">
-              <button type="button" class="mode-btn active" data-mode="residential">Residential</button>
-              <button type="button" class="mode-btn" data-mode="rwa">Housing / RWA</button>
-              <button type="button" class="mode-btn" data-mode="ci">C&amp;I Business</button>
+              <button type="button" class="mode-btn active" data-mode="residential" data-i18n="mode_res">Residential</button>
+              <button type="button" class="mode-btn" data-mode="rwa" data-i18n="mode_rwa">Housing / RWA</button>
+              <button type="button" class="mode-btn" data-mode="ci" data-i18n="mode_ci">C&amp;I Business</button>
             </div>
           </div>
 
@@ -1664,7 +1819,7 @@
             <div class="calc-inputs">
               <div class="control-group">
                 <label for="billInput">
-                  <span>Monthly Electricity Bill</span>
+                  <span data-i18n="lbl_bill">Monthly Electricity Bill</span>
                   <span class="control-value" id="billDisplay">₹4,500</span>
                 </label>
                 <input id="billInput" class="range-slider" type="range" min="1000" max="25000" step="500" value="4500" />
@@ -1673,7 +1828,7 @@
 
               <div class="control-group">
                 <label for="tariffInput">
-                  <span>Average Tariff (₹ / kWh unit)</span>
+                  <span data-i18n="lbl_tariff">Average Tariff (₹ / kWh unit)</span>
                   <span class="control-value" id="tariffDisplay">₹7.0 / kWh</span>
                 </label>
                 <input id="tariffInput" class="range-slider" type="range" min="4.5" max="14" step="0.5" value="7" />
@@ -1682,7 +1837,7 @@
 
               <div class="control-group">
                 <label for="roofInput">
-                  <span>Available Shade-Free Roof Area</span>
+                  <span data-i18n="lbl_roof">Available Shade-Free Roof Area</span>
                   <span class="control-value" id="roofDisplay">600 sq. ft.</span>
                 </label>
                 <input id="roofInput" class="range-slider" type="range" min="100" max="2000" step="50" value="600" />
@@ -1691,7 +1846,7 @@
 
               <div class="control-group">
                 <label for="kwOverride">
-                  <span>Selected Plant Capacity (kW)</span>
+                  <span data-i18n="lbl_kw">Selected Plant Capacity (kW)</span>
                   <span class="control-value" id="kwDisplay">5 kW</span>
                 </label>
                 <input id="kwOverride" class="range-slider" type="range" min="1" max="10" step="1" value="5" />
@@ -1702,12 +1857,12 @@
             <div>
               <div class="calc-results-grid">
                 <div class="res-card highlight">
-                  <small>Recommended Size</small>
+                  <small data-i18n="res_size">Recommended Size</small>
                   <strong id="outKw">5 kW</strong>
                   <span id="outRoofNeed">~475 sq. ft. needed</span>
                 </div>
                 <div class="res-card">
-                  <small>Est. Generation</small>
+                  <small data-i18n="res_gen">Est. Generation</small>
                   <strong id="outGen">630 kWh</strong>
                   <span id="outGenDay">~21.0 kWh / day</span>
                 </div>
@@ -1717,19 +1872,19 @@
                   <span id="outBenefitSub">Max ₹78,000 DBT cap (3–10 kW)</span>
                 </div>
                 <div class="res-card">
-                  <small>Est. Annual Savings</small>
+                  <small data-i18n="res_savings">Est. Annual Savings</small>
                   <strong id="outAnnualSave">₹52,920</strong>
                   <span id="outBillOffset">Est. ~90% bill offset</span>
                 </div>
                 <div class="res-card">
-                  <small>Indicative Net Cost</small>
+                  <small data-i18n="res_netcost">Indicative Net Cost</small>
                   <strong id="outNetCost">₹2.62 L</strong>
                   <span id="outGrossCost">Est. gross ₹3.40 L</span>
                 </div>
                 <div class="res-card">
-                  <small>Est. Payback Period</small>
+                  <small data-i18n="res_payback">Est. Payback Period</small>
                   <strong id="outPayback">5.0 yrs</strong>
-                  <span>25+ yr module life</span>
+                  <span data-i18n="res_life">25+ yr module life</span>
                 </div>
               </div>
 
@@ -1768,17 +1923,54 @@
 
               <div class="calc-actions">
                 <button type="button" class="btn btn-gold" id="addSolarRfqBtn">
-                  <i class="fa-solid fa-plus" aria-hidden="true"></i> Add to Quote Basket
+                  <i class="fa-solid fa-plus" aria-hidden="true"></i> <span data-i18n="calc_btn_add">Add to Quote Basket</span>
                 </button>
                 <button type="button" class="btn btn-whatsapp" id="solarWhatsappBtn">
-                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send on WhatsApp
+                  <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="calc_btn_wa">Send on WhatsApp</span>
                 </button>
                 <button type="button" class="btn btn-outline-light" id="solarEmailBtn">
-                  <i class="fa-solid fa-envelope" aria-hidden="true"></i> Send via Email
+                  <i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-i18n="calc_btn_email">Send via Email</span>
                 </button>
               </div>
-              <p class="calc-direct-note" id="calcAttachHint">Prefilled message automatically includes your solar calculation details and any products selected in your Quote Basket.</p>
+              <p class="calc-direct-note" id="calcAttachHint" data-i18n="calc_hint">Prefilled message automatically includes your solar calculation details and any products selected in your Quote Basket.</p>
             </div>
+          </div>
+        </div>
+
+        <!-- 4-Step How Solar Works Timeline -->
+        <div class="solar-steps-wrap" id="solarSteps">
+          <div class="solar-steps-head">
+            <div>
+              <div class="section-kicker" style="margin-bottom:6px;" data-i18n="steps_kicker">Simple 4-step process</div>
+              <h3 data-i18n="steps_title">How Rooftop Solar Installation Works</h3>
+            </div>
+            <p data-i18n="steps_sub">From your first electricity bill check to net metering and eligible subsidy DBT—clear milestones with end-to-end engineering support.</p>
+          </div>
+          <div class="solar-steps-grid">
+            <article class="solar-step-card">
+              <span class="solar-step-num" data-i18n="step1_num">Step 01</span>
+              <div class="solar-step-icon"><i class="fa-solid fa-clipboard-check" aria-hidden="true"></i></div>
+              <h4 data-i18n="step1_title">Free Site Survey &amp; Bill Check</h4>
+              <p data-i18n="step1_desc">We review your monthly EB bill, shade-free roof space, and sanctioned load to recommend the right kW capacity.</p>
+            </article>
+            <article class="solar-step-card">
+              <span class="solar-step-num" data-i18n="step2_num">Step 02</span>
+              <div class="solar-step-icon"><i class="fa-solid fa-file-signature" aria-hidden="true"></i></div>
+              <h4 data-i18n="step2_title">Proposal &amp; TANGEDCO / TNPDCL Approval</h4>
+              <p data-i18n="step2_desc">Receive a clear quotation, layout, and assistance with portal registration and DISCOM feasibility approvals.</p>
+            </article>
+            <article class="solar-step-card">
+              <span class="solar-step-num" data-i18n="step3_num">Step 03</span>
+              <div class="solar-step-icon"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></div>
+              <h4 data-i18n="step3_title">Installation, Safety &amp; Net Metering</h4>
+              <p data-i18n="step3_desc">Engineered mounting structure, DCR/TOPCon panels, ACDB/DCDB protection, earthing, and bi-directional net-meter sync.</p>
+            </article>
+            <article class="solar-step-card">
+              <span class="solar-step-num" data-i18n="step4_num">Step 04</span>
+              <div class="solar-step-icon"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></div>
+              <h4 data-i18n="step4_title">Subsidy DBT &amp; Smart Monitoring</h4>
+              <p data-i18n="step4_desc">Eligible residential subsidy credited to your bank via DBT after inspection, with live mobile generation tracking.</p>
+            </article>
           </div>
         </div>
 
@@ -1919,9 +2111,9 @@
     <section id="industries" class="content-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">Where we add value</div>
-          <h2 class="section-title">Industries We Support</h2>
-          <p class="section-intro">Our product portfolio and engineering capabilities support a wide range of industrial and infrastructure applications.</p>
+          <div class="section-kicker" data-i18n="ind_kicker">Where we add value</div>
+          <h2 class="section-title" data-i18n="ind_title">Industries We Support</h2>
+          <p class="section-intro" data-i18n="ind_intro">Our product portfolio and engineering capabilities support a wide range of industrial and infrastructure applications.</p>
         </div>
         <div class="industry-grid">
           <div class="industry-card"><i class="fa-solid fa-industry" aria-hidden="true"></i><div><strong>Manufacturing &amp; Processing</strong><span>Industrial production and process applications</span></div></div>
@@ -1939,9 +2131,9 @@
     <section id="why-us" class="content-section soft-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">The Aurevion approach</div>
-          <h2 class="section-title">Why Work With Aurevion Tech?</h2>
-          <p class="section-intro">A customer-focused approach built around engineering understanding, product availability and practical technology integration.</p>
+          <div class="section-kicker" data-i18n="why_kicker">The Aurevion approach</div>
+          <h2 class="section-title" data-i18n="why_title">Why Work With Aurevion Tech?</h2>
+          <p class="section-intro" data-i18n="why_intro">A customer-focused approach built around engineering understanding, product availability and practical technology integration.</p>
         </div>
         <div class="why-grid">
           <article class="why-item"><h3>Integrated Capabilities</h3><p>Industrial automation, power transmission, IoT, electrical engineering and renewable energy in one solutions portfolio.</p></article>
@@ -1959,9 +2151,9 @@
       <div class="container">
         <div class="commitment">
           <div class="commitment-copy">
-            <div class="section-kicker">Our commitment</div>
-            <h2>Engineering value that moves your business forward.</h2>
-            <p>Empowering customers through technology, engineering excellence, and long-term value creation.</p>
+            <div class="section-kicker" data-i18n="com_kicker">Our commitment</div>
+            <h2 data-i18n="com_title">Engineering value that moves your business forward.</h2>
+            <p data-i18n="com_desc">Empowering customers through technology, engineering excellence, and long-term value creation.</p>
           </div>
           <div class="commitment-actions">
             <a href="#contact" class="button">Let’s Connect <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -1975,9 +2167,9 @@
     <section id="contact" class="content-section contact-section">
       <div class="container">
         <div class="section-heading">
-          <div class="section-kicker">Start a conversation</div>
-          <h2 class="section-title">Get in Touch</h2>
-          <p class="section-intro">Looking for an industrial component, obsolete spare part, custom control panel, or solar installation? Send your requirement directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong> with your selected products and calculated solar details attached automatically.</p>
+          <div class="section-kicker" data-i18n="con_kicker">Start a conversation</div>
+          <h2 class="section-title" data-i18n="con_title">Get in Touch</h2>
+          <p class="section-intro" data-i18n-html="con_intro">Looking for an industrial component, obsolete spare part, custom control panel, or solar installation? Send your requirement directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong> with your selected products and calculated solar details attached automatically.</p>
         </div>
 
         <div class="contact-grid">
@@ -1989,42 +2181,42 @@
           </div>
 
           <form class="inquiry-card" id="contactForm">
-            <h3>Project Inquiry &amp; Request a Quote</h3>
-            <p>Fill in your contact details below to generate a prefilled email to <strong>info@aureviontech.com</strong> or a WhatsApp message to <strong>+91 95383 25893</strong>.</p>
+            <h3 data-i18n="form_title">Project Inquiry &amp; Request a Quote</h3>
+            <p data-i18n-html="form_sub">Fill in your contact details below to generate a prefilled email to <strong>info@aureviontech.com</strong> or a WhatsApp message to <strong>+91 95383 25893</strong>.</p>
 
             <div class="attachment-summary" id="attachmentSummary">
               <div class="attachment-row">
-                <span><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> <strong>Selected Products:</strong> <span id="attachRfqText">0 items in Quote Basket</span></span>
-                <button type="button" class="link-btn" data-open-rfq>Review Basket</button>
+                <span><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i> <strong data-i18n="form_sel_lbl">Selected Products:</strong> <span id="attachRfqText">0 items in Quote Basket</span></span>
+                <button type="button" class="link-btn" data-open-rfq data-i18n="form_review">Review Basket</button>
               </div>
               <div class="attachment-row">
                 <label class="attachment-check">
                   <input type="checkbox" id="includeSolarCheck" />
                   <span id="attachSolarLabel">Include current Solar Calculator estimate (5 kW Residential)</span>
                 </label>
-                <a href="#solarCalcShell" class="link-btn">Edit Calculator</a>
+                <a href="#solarCalcShell" class="link-btn" data-i18n="form_edit_calc">Edit Calculator</a>
               </div>
             </div>
 
             <div class="form-grid">
               <div class="form-field">
-                <label for="inqName">Full Name *</label>
-                <input id="inqName" type="text" placeholder="Your name" required />
+                <label for="inqName" data-i18n="lbl_name">Full Name *</label>
+                <input id="inqName" type="text" data-i18n-placeholder="ph_name" placeholder="Your name" required />
               </div>
               <div class="form-field">
-                <label for="inqPhone">Phone / WhatsApp *</label>
+                <label for="inqPhone" data-i18n="lbl_phone">Phone / WhatsApp *</label>
                 <input id="inqPhone" type="tel" placeholder="+91 ..." required />
               </div>
               <div class="form-field">
-                <label for="inqEmail">Email Address</label>
+                <label for="inqEmail" data-i18n="lbl_email">Email Address</label>
                 <input id="inqEmail" type="email" placeholder="you@company.com" />
               </div>
               <div class="form-field">
-                <label for="inqCompany">Company / Home / Location</label>
-                <input id="inqCompany" type="text" placeholder="Organization or residential site" />
+                <label for="inqCompany" data-i18n="lbl_company">Company / Home / Location</label>
+                <input id="inqCompany" type="text" data-i18n-placeholder="ph_company" placeholder="Organization or residential site" />
               </div>
               <div class="form-field full">
-                <label for="inqDivision">Inquiry Category</label>
+                <label for="inqDivision" data-i18n="lbl_cat">Inquiry Category</label>
                 <select id="inqDivision">
                   <option value="PM Surya Ghar Residential Solar">PM Surya Ghar Residential Solar</option>
                   <option value="Commercial / Industrial Solar EPC">Commercial / Industrial Solar EPC</option>
@@ -2036,15 +2228,15 @@
                 </select>
               </div>
               <div class="form-field full">
-                <label for="inqMessage">Additional Project / Component Details</label>
-                <textarea id="inqMessage" rows="3" placeholder="Share part numbers, machine specs, rooftop notes, electricity bill details, or preferred timeline..."></textarea>
+                <label for="inqMessage" data-i18n="lbl_msg">Additional Project / Component Details</label>
+                <textarea id="inqMessage" rows="3" data-i18n-placeholder="ph_msg" placeholder="Share part numbers, machine specs, rooftop notes, electricity bill details, or preferred timeline..."></textarea>
               </div>
             </div>
 
             <div class="form-actions">
-              <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send via WhatsApp</button>
-              <button type="button" class="btn btn-navy" id="emailDispatchBtn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Send via Email</button>
-              <button type="button" class="btn btn-outline-navy" id="copyInquiryBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> Copy Summary</button>
+              <button type="submit" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <span data-i18n="btn_send_wa">Send via WhatsApp</span></button>
+              <button type="button" class="btn btn-navy" id="emailDispatchBtn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> <span data-i18n="btn_send_email">Send via Email</span></button>
+              <button type="button" class="btn btn-outline-navy" id="copyInquiryBtn"><i class="fa-regular fa-copy" aria-hidden="true"></i> <span data-i18n="btn_copy">Copy Summary</span></button>
             </div>
             <div class="form-feedback" id="formFeedback" role="status"></div>
           </form>
@@ -2057,8 +2249,9 @@
     <div class="footer-inner">
       <p>&copy; 2026 <strong>Aurevion Tech</strong>. All rights reserved.</p>
       <div class="footer-links">
-        <a href="#products">Product Range</a>
-        <a href="#solar">Solar Calculator</a>
+        <a href="solar-salem.html">Solar in Salem</a>
+        <a href="pm-surya-ghar-tamil-nadu.html">PM Surya Ghar Guide</a>
+        <a href="obsolete-automation-spares.html">Obsolete Spares</a>
         <a href="tel:+919538325893">+91 95383 25893</a>
         <a href="mailto:info@aureviontech.com">info@aureviontech.com</a>
       </div>
@@ -2069,11 +2262,11 @@
   <div class="fab-stack" aria-label="Quick contact options">
     <a class="fab-btn call-fab" href="tel:+919538325893" aria-label="Call Aurevion Tech at +91 95383 25893">
       <i class="fa-solid fa-phone" aria-hidden="true"></i>
-      <span>Call Us</span>
+      <span data-i18n="fab_call">Call Us</span>
     </a>
     <a class="fab-btn wa-fab" id="waFab" href="https://wa.me/919538325893?text=Hello%20Aurevion%20Tech%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20or%20solar%20requirement." target="_blank" rel="noopener noreferrer" aria-label="Chat with Aurevion Tech on WhatsApp">
       <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-      <span>WhatsApp Us</span>
+      <span data-i18n="fab_wa">WhatsApp Us</span>
     </a>
   </div>
 
@@ -3294,6 +3487,252 @@
       });
     }
 
+    const LANG_STORAGE_KEY = "aurevion_lang_v1";
+
+    const I18N = {
+      en: {
+        tagline: "Engineering Motion and Powering Innovation",
+        nav_about: "About Us",
+        nav_products: "Product Range",
+        nav_solutions: "Solutions",
+        nav_solar: "Solar Calculator",
+        nav_industries: "Industries",
+        nav_why: "Why Aurevion",
+        nav_commitment: "Our Commitment",
+        nav_contact: "Get in Touch",
+        nav_basket: "Quote Basket",
+        hero_eyebrow: "Engineering • Automation • Energy",
+        hero_title: 'Engineering Smarter Industries Through <span>Automation and Energy Solutions</span>',
+        hero_lead: "Integrated engineering and technology solutions across Industrial Automation, Power Transmission, IoT Integration, Electrical Engineering and Renewable Energy.",
+        hero_support: "We empower industries, businesses and homes with innovative technologies that enhance productivity, operational efficiency, reliability and sustainability.",
+        hero_cta_solar: "Solar Subsidy Calculator",
+        hero_cta_products: "Browse Product Range",
+        hero_cta_contact: "Get in Touch",
+        about_kicker: "Who we are",
+        about_title: "About Aurevion Tech",
+        prod_kicker: "Product capabilities & spares finder",
+        prod_title: "Industrial Components & Product Range",
+        prod_intro: "Search and filter our multi-brand portfolio supporting automation, motion, robotics, pneumatic, hydraulic, instrumentation, energy and electrical control applications. Select items to build an instant quote request via email or WhatsApp.",
+        prod_search_ph: "Search PLCs, VFDs, servo, gearbox, encoder, obsolete, solar, IoT...",
+        stock_all: "All Stock Types",
+        stock_active: "Factory-Sealed / Active",
+        stock_obsolete: "Obsolete / Hard-to-Find",
+        btn_reset: "Reset",
+        prod_meta_hint: 'Click <strong>+ Add to Quote</strong> to collect items, or open any card\'s <strong>Specs</strong> to send a direct request.',
+        obs_kicker: "Zero-Downtime Support",
+        obs_title: "Need an Obsolete or Discontinued Part Number?",
+        obs_desc: "Enter any OEM part number, brand, or rating—automation, electronic, pneumatic, hydraulic, robotics, or electrical—and add it directly to your Quote Basket for global sourcing via email or WhatsApp.",
+        nameplate_text: '<strong>Not sure of the exact revision code?</strong> Snap a clear phone photo of the machine\'s <strong>nameplate sticker</strong> (PLC, VFD, servo motor, or gearbox label) and send it on WhatsApp—we\'ll identify and quote the exact match fast.',
+        nameplate_btn: "Send Nameplate Photo on WhatsApp",
+        obs_ph_part: "Part number / Model (e.g. 6ES7...)",
+        obs_ph_brand: "Brand / OEM (e.g. Siemens, ABB, Omron)",
+        obs_ph_notes: "Quantity, urgency, or machine application notes (optional)",
+        obs_btn_add: "Add Custom Part to Quote Basket",
+        sol_kicker: "What we do",
+        sol_title: "Integrated Engineering Solutions",
+        sol_intro: "From individual components to integrated systems, we bring together engineering capabilities and technology to address practical business and industrial needs.",
+        solar_kicker: "Renewable energy portfolio & PM Surya Ghar EPC",
+        solar_title: "Solar Solutions & Subsidy Calculator",
+        solar_intro: 'Estimate your rooftop solar size, indicative subsidy or tax benefit, annual savings, and payback period. Then send your calculated summary and any selected products directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong>.',
+        calc_heading: "Interactive Solar Sizing & Savings Estimator",
+        calc_sub: "Indicative South India rooftop planning model (~4.2 kWh / kWp / day). Click a slab above or adjust the sliders below.",
+        mode_res: "Residential",
+        mode_rwa: "Housing / RWA",
+        mode_ci: "C&I Business",
+        lbl_bill: "Monthly Electricity Bill",
+        lbl_tariff: "Average Tariff (₹ / kWh unit)",
+        lbl_roof: "Available Shade-Free Roof Area",
+        lbl_kw: "Selected Plant Capacity (kW)",
+        res_size: "Recommended Size",
+        res_gen: "Est. Generation",
+        res_savings: "Est. Annual Savings",
+        res_netcost: "Indicative Net Cost",
+        res_payback: "Est. Payback Period",
+        res_life: "25+ yr module life",
+        calc_btn_add: "Add to Quote Basket",
+        calc_btn_wa: "Send on WhatsApp",
+        calc_btn_email: "Send via Email",
+        calc_hint: "Prefilled message automatically includes your solar calculation details and any products selected in your Quote Basket.",
+        steps_kicker: "Simple 4-step process",
+        steps_title: "How Rooftop Solar Installation Works",
+        steps_sub: "From your first electricity bill check to net metering and eligible subsidy DBT—clear milestones with end-to-end engineering support.",
+        step1_num: "Step 01",
+        step1_title: "Free Site Survey & Bill Check",
+        step1_desc: "We review your monthly EB bill, shade-free roof space, and sanctioned load to recommend the right kW capacity.",
+        step2_num: "Step 02",
+        step2_title: "Proposal & TANGEDCO / TNPDCL Approval",
+        step2_desc: "Receive a clear quotation, layout, and assistance with portal registration and DISCOM feasibility approvals.",
+        step3_num: "Step 03",
+        step3_title: "Installation, Safety & Net Metering",
+        step3_desc: "Engineered mounting structure, DCR/TOPCon panels, ACDB/DCDB protection, earthing, and bi-directional net-meter sync.",
+        step4_num: "Step 04",
+        step4_title: "Subsidy DBT & Smart Monitoring",
+        step4_desc: "Eligible residential subsidy credited to your bank via DBT after inspection, with live mobile generation tracking.",
+        ind_kicker: "Where we add value",
+        ind_title: "Industries We Support",
+        ind_intro: "Our product portfolio and engineering capabilities support a wide range of industrial and infrastructure applications.",
+        why_kicker: "The Aurevion approach",
+        why_title: "Why Work With Aurevion Tech?",
+        why_intro: "A customer-focused approach built around engineering understanding, product availability and practical technology integration.",
+        com_kicker: "Our commitment",
+        com_title: "Engineering value that moves your business forward.",
+        com_desc: "Empowering customers through technology, engineering excellence, and long-term value creation.",
+        con_kicker: "Start a conversation",
+        con_title: "Get in Touch",
+        con_intro: 'Looking for an industrial component, obsolete spare part, custom control panel, or solar installation? Send your requirement directly to <strong>info@aureviontech.com</strong> or WhatsApp <strong>+91 95383 25893</strong> with your selected products and calculated solar details attached automatically.',
+        form_title: "Project Inquiry & Request a Quote",
+        form_sub: 'Fill in your contact details below to generate a prefilled email to <strong>info@aureviontech.com</strong> or a WhatsApp message to <strong>+91 95383 25893</strong>.',
+        form_sel_lbl: "Selected Products:",
+        form_review: "Review Basket",
+        form_edit_calc: "Edit Calculator",
+        lbl_name: "Full Name *",
+        ph_name: "Your name",
+        lbl_phone: "Phone / WhatsApp *",
+        lbl_email: "Email Address",
+        lbl_company: "Company / Home / Location",
+        ph_company: "Organization or residential site",
+        lbl_cat: "Inquiry Category",
+        lbl_msg: "Additional Project / Component Details",
+        ph_msg: "Share part numbers, machine specs, rooftop notes, electricity bill details, or preferred timeline...",
+        btn_send_wa: "Send via WhatsApp",
+        btn_send_email: "Send via Email",
+        btn_copy: "Copy Summary",
+        fab_call: "Call Us",
+        fab_wa: "WhatsApp Us"
+      },
+      ta: {
+        tagline: "இயக்கத்தை வடிவமைக்கிறோம் • புதுமையை இயக்குகிறோம்",
+        nav_about: "எங்களை பற்றி",
+        nav_products: "தயாரிப்புகள்",
+        nav_solutions: "தீர்வுகள்",
+        nav_solar: "சோலார் கணிப்பான்",
+        nav_industries: "துறைகள்",
+        nav_why: "ஏன் Aurevion",
+        nav_commitment: "எங்கள் உறுதிமொழி",
+        nav_contact: "தொடர்புக்கு",
+        nav_basket: "விலைப்பட்டியல்",
+        hero_eyebrow: "பொறியியல் • ஆட்டோமேஷன் • ஆற்றல்",
+        hero_title: 'ஆட்டோமேஷன் மற்றும் ஆற்றல் தீர்வுகள் மூலம் <span>சிறந்த தொழில்துறைகளை உருவாக்குதல்</span>',
+        hero_lead: "தொழில்துறை ஆட்டோமேஷன், பவர் டிரான்ஸ்மிஷன், IoT, மின்சாரப் பொறியியல் மற்றும் புதுப்பிக்கத்தக்க சோலார் ஆற்றல் துறைகளில் ஒருங்கிணைந்த தீர்வுகள்.",
+        hero_support: "தொழிற்சாலைகள், வணிக நிறுவனங்கள் மற்றும் வீடுகளின் செயல்திறன், நம்பகத்தன்மை மற்றும் ஆற்றல் சேமிப்பை உயர்த்துகிறோம்.",
+        hero_cta_solar: "சோலார் மானிய கணிப்பான்",
+        hero_cta_products: "தயாரிப்புகளை பார்க்க",
+        hero_cta_contact: "தொடர்பு கொள்ள",
+        about_kicker: "நாங்கள் யார்",
+        about_title: "Aurevion Tech பற்றி",
+        prod_kicker: "தயாரிப்புகள் & உதிரிபாகங்கள் தேடல்",
+        prod_title: "தொழில்துறை உதிரிபாகங்கள் & தயாரிப்புகள்",
+        prod_intro: "PLC, VFD, சர்வோ மோட்டார், கியர்பாக்ஸ், சென்சார் மற்றும் கிடைப்பதற்கு அரிய பழைய (Obsolete) உதிரிபாகங்களை தேடி உடனே விலைப்பட்டியலில் சேர்க்கவும்.",
+        prod_search_ph: "PLC, VFD, servo, gearbox, encoder, obsolete, solar, IoT என தேடவும்...",
+        stock_all: "அனைத்து வகைகளும்",
+        stock_active: "புதியது / நடப்பில் உள்ளது",
+        stock_obsolete: "பழைய / கிடைப்பதற்கு அரியது",
+        btn_reset: "மீட்டமை",
+        prod_meta_hint: '<strong>+ Add to Quote</strong> கிளிக் செய்து சேர்க்கவும், அல்லது <strong>Specs</strong> திறந்து நேரடியாக கேட்கவும்.',
+        obs_kicker: "தடையற்ற இயந்திர இயக்கம்",
+        obs_title: "பழைய அல்லது நிறுத்தப்பட்ட Part Number தேவையா?",
+        obs_desc: "எந்தவொரு OEM Part Number, பிராண்ட் அல்லது விவரங்களையும் உள்ளிடவும்—உலகளாவிய சோர்சிங் மூலம் மின்னஞ்சல் அல்லது WhatsApp-இல் விலை பெறலாம்.",
+        nameplate_text: '<strong>சரியான மாடல் எண் தெரியவில்லையா?</strong> இயந்திரத்தில் உள்ள <strong>Nameplate ஸ்டிக்கர் புகைப்படத்தை</strong> (PLC, VFD, சர்வோ மோட்டார், கியர்பாக்ஸ் லேபிள்) எடுத்து WhatsApp-இல் அனுப்பவும்—சரியான மாடலை கண்டறிந்து விரைவாக விலை தருகிறோம்.',
+        nameplate_btn: "Nameplate புகைப்படத்தை WhatsApp-இல் அனுப்ப",
+        obs_ph_part: "Part Number / மாடல் (உதா: 6ES7...)",
+        obs_ph_brand: "பிராண்ட் / OEM (உதா: Siemens, ABB, Omron)",
+        obs_ph_notes: "எண்ணிக்கை, அவசரம் அல்லது இயந்திர குறிப்புகள் (விருப்பமானது)",
+        obs_btn_add: "Quote Basket-இல் சேர்க்கவும்",
+        sol_kicker: "நாங்கள் செய்வது",
+        sol_title: "ஒருங்கிணைந்த பொறியியல் தீர்வுகள்",
+        sol_intro: "தனிப்பட்ட உதிரிபாகங்கள் முதல் முழுமையான சிஸ்டம் இன்டெக்ரேஷன் வரை நம்பகமான பொறியியல் தீர்வுகளை வழங்குகிறோம்.",
+        solar_kicker: "புதுப்பிக்கத்தக்க ஆற்றல் & PM Surya Ghar EPC",
+        solar_title: "சோலார் தீர்வுகள் & மானிய கணிப்பான்",
+        solar_intro: 'உங்கள் மாதாந்திர மின் கட்டணத்தைக் கொண்டு சோலார் அளவு, மானியம், வருடாந்திர சேமிப்பு மற்றும் முதலீட்டு திருப்பிப் பெறும் காலத்தை கணக்கிட்டு <strong>info@aureviontech.com</strong> அல்லது WhatsApp <strong>+91 95383 25893</strong>-க்கு அனுப்பவும்.',
+        calc_heading: "சோலார் அளவு & சேமிப்பு கணிப்பான்",
+        calc_sub: "தென்னிந்திய கூரை சோலார் மதிப்பீட்டு மாதிரி (~4.2 kWh / kWp / நாள்). மேலுள்ள ஸ்லாபை கிளிக் செய்யவும் அல்லது ஸ்லைடரை நகர்த்தவும்.",
+        mode_res: "வீடுகள்",
+        mode_rwa: "அடுக்குமாடி / RWA",
+        mode_ci: "வணிகம் / தொழிற்சாலை",
+        lbl_bill: "மாதாந்திர மின்சாரக் கட்டணம் (EB Bill)",
+        lbl_tariff: "சராசரி யூனிட் கட்டணம் (₹ / kWh)",
+        lbl_roof: "நிழல் இல்லாத கூரை பரப்பளவு",
+        lbl_kw: "தேர்ந்தெடுத்த சோலார் திறன் (kW)",
+        res_size: "பரிந்துரை அளவு",
+        res_gen: "மாத உற்பத்தி (மதிப்பு)",
+        res_savings: "ஆண்டு சேமிப்பு (மதிப்பு)",
+        res_netcost: "நிகர செலவு (மதிப்பு)",
+        res_payback: "முதலீடு திரும்பும் காலம்",
+        res_life: "25+ ஆண்டு பேனல் ஆயுள்",
+        calc_btn_add: "Quote Basket-இல் சேர்க்க",
+        calc_btn_wa: "WhatsApp-இல் அனுப்ப",
+        calc_btn_email: "மின்னஞ்சலில் அனுப்ப",
+        calc_hint: "உங்கள் சோலார் கணக்கீடும் Quote Basket-இல் உள்ள பொருட்களும் செய்தியில் தானாக இணைக்கப்படும்.",
+        steps_kicker: "எளிய 4-படி செயல்முறை",
+        steps_title: "கூரை சோலார் அமைப்பது எப்படி?",
+        steps_sub: "முதல் EB பில் சரிபார்ப்பு முதல் நெட் மீட்டரிங் மற்றும் மானியம் வங்கிக் கணக்கில் வரவு வரை முழுமையான ஆதரவு.",
+        step1_num: "படி 01",
+        step1_title: "இலவச தள ஆய்வு & பில் சரிபார்ப்பு",
+        step1_desc: "உங்கள் மாதாந்திர மின் கட்டணம், கூரை பரப்பளவு மற்றும் மின் இணைப்பு சுமையைப் பரிசோதித்து சரியான kW அளவை பரிந்துரைக்கிறோம்.",
+        step2_num: "படி 02",
+        step2_title: "விலைப்பட்டியல் & TANGEDCO / TNPDCL அனுமதி",
+        step2_desc: "தெளிவான விலைப்பட்டியல், வடிவமைப்பு மற்றும் போர்ட்டல் பதிவு, DISCOM அனுமதி நடைமுறைகளில் முழு உதவி.",
+        step3_num: "படி 03",
+        step3_title: "நிறுவல், பாதுகாப்பு & நெட் மீட்டரிங்",
+        step3_desc: "தரமான கட்டமைப்பு, DCR/TOPCon பேனல்கள், ACDB/DCDB பாதுகாப்பு, எர்த்திங் மற்றும் இருவழி நெட்-மீட்டர் இணைப்பு.",
+        step4_num: "படி 04",
+        step4_title: "மானியம் (DBT) & மொபைல் கண்காணிப்பு",
+        step4_desc: "ஆய்வுக்குப் பிறகு தகுதியுள்ள வீட்டு மானியம் நேரடியாக வங்கிக் கணக்கில் (DBT) வரவு வைக்கப்படும்; மொபைலில் மின் உற்பத்தியை பார்க்கலாம்.",
+        ind_kicker: "நாம் சேவை செய்யும் பகுதிகள்",
+        ind_title: "நாங்கள் ஆதரிக்கும் தொழில்துறைகள்",
+        ind_intro: "எங்கள் தயாரிப்புகள் மற்றும் பொறியியல் திறன்கள் பல்வேறு தொழில்துறை மற்றும் உட்கட்டமைப்பு பயன்பாடுகளுக்கு உதவுகின்றன.",
+        why_kicker: "Aurevion அணுகுமுறை",
+        why_title: "ஏன் Aurevion Tech-உடன் இணைந்து செயல்பட வேண்டும்?",
+        why_intro: "பொறியியல் புரிதல், உதிரிபாக கிடைப்பு மற்றும் நடைமுறை தொழில்நுட்ப ஒருங்கிணைப்பு அடிப்படையிலான வாடிக்கையாளர் சேவை.",
+        com_kicker: "எங்கள் உறுதிமொழி",
+        com_title: "உங்கள் தொழிலை முன்னேற்றும் பொறியியல் மதிப்பு.",
+        com_desc: "தொழில்நுட்பம், பொறியியல் சிறப்பு மற்றும் நீண்ட கால மதிப்பு உருவாக்கத்தின் மூலம் வாடிக்கையாளர்களை வலுப்படுத்துகிறோம்.",
+        con_kicker: "தொடர்பு தொடங்கவும்",
+        con_title: "எங்களை தொடர்பு கொள்ள",
+        con_intro: 'தொழில்துறை உதிரிபாகம், பழைய ஸ்பேர் பார்ட், கண்ட்ரோல் பேனல் அல்லது சோலார் நிறுவல் வேண்டுமா? <strong>info@aureviontech.com</strong> அல்லது WhatsApp <strong>+91 95383 25893</strong>-க்கு உடனே அனுப்பவும்.',
+        form_title: "விலைப்புள்ளி & ஆலோசனை கோரிக்கை",
+        form_sub: 'கீழே உள்ள விவரங்களை நிரப்பி <strong>info@aureviontech.com</strong> அல்லது WhatsApp <strong>+91 95383 25893</strong>-க்கு நேரடியாக அனுப்பவும்.',
+        form_sel_lbl: "தேர்ந்தெடுத்த பொருட்கள்:",
+        form_review: "பட்டியலை பார்க்க",
+        form_edit_calc: "கணிப்பானை மாற்ற",
+        lbl_name: "முழு பெயர் *",
+        ph_name: "உங்கள் பெயர்",
+        lbl_phone: "தொலைபேசி / WhatsApp *",
+        lbl_email: "மின்னஞ்சல் முகவரி",
+        lbl_company: "நிறுவனம் / வீடு / இடம்",
+        ph_company: "நிறுவனம் அல்லது வீட்டு முகவரி",
+        lbl_cat: "கோரிக்கை வகை",
+        lbl_msg: "கூடுதல் விவரங்கள்",
+        ph_msg: "Part Number, இயந்திர விவரங்கள், கூரை அல்லது EB பில் குறிப்புகளை எழுதவும்...",
+        btn_send_wa: "WhatsApp-இல் அனுப்ப",
+        btn_send_email: "மின்னஞ்சலில் அனுப்ப",
+        btn_copy: "சுருக்கத்தை நகலெடுக்க",
+        fab_call: "அழைக்க",
+        fab_wa: "WhatsApp"
+      }
+    };
+
+    function applyLanguage(lang) {
+      const code = lang === "ta" ? "ta" : "en";
+      const dict = I18N[code];
+      document.documentElement.lang = code;
+      try { localStorage.setItem(LANG_STORAGE_KEY, code); } catch {}
+
+      $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === code));
+      $$("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key] !== undefined) el.textContent = dict[key];
+      });
+      $$("[data-i18n-html]").forEach((el) => {
+        const key = el.dataset.i18nHtml;
+        if (dict[key] !== undefined) el.innerHTML = dict[key];
+      });
+      $$("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key] !== undefined) el.setAttribute("placeholder", dict[key]);
+      });
+    }
+
     function init() {
       renderCategoryPills();
       renderCatalog();
@@ -3302,6 +3741,17 @@
       calculateSolar();
       renderRfq();
       initEvents();
+
+      $$(".lang-btn").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.dataset.lang);
+          showToast(btn.dataset.lang === "ta" ? "மொழி தமிழாக மாற்றப்பட்டது" : "Language switched to English");
+        })
+      );
+
+      let savedLang = "en";
+      try { savedLang = localStorage.getItem(LANG_STORAGE_KEY) || "en"; } catch {}
+      if (savedLang === "ta") applyLanguage("ta");
     }
 
     document.addEventListener("DOMContentLoaded", init);
