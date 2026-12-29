@@ -1317,25 +1317,39 @@
       margin-top: 20px;
     }
 
-    /* Floating WhatsApp Button */
-    .wa-fab {
+    /* Floating Quick-Connect Buttons (Call Us + WhatsApp) */
+    .fab-stack {
       position: fixed;
       right: 22px; bottom: 22px;
       z-index: 950;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+    .fab-btn {
       display: inline-flex; align-items: center; gap: 9px;
-      padding: 12px 18px;
+      padding: 11px 18px;
       border-radius: 999px;
-      background: var(--whatsapp);
-      color: #fff;
       font-weight: 700; font-size: .88rem;
-      box-shadow: 0 10px 28px rgba(22, 163, 74, .42);
       transition: transform .2s ease, box-shadow .2s ease;
     }
-    .wa-fab i { font-size: 1.18rem; }
-    .wa-fab:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 34px rgba(22, 163, 74, .55);
+    .fab-btn:hover { transform: translateY(-2px); }
+    .call-fab {
+      background: var(--navy);
+      color: #fff;
+      border: 1.5px solid rgba(215, 173, 85, .65);
+      box-shadow: 0 10px 26px rgba(16, 31, 51, .36);
     }
+    .call-fab i { color: var(--gold-bright); font-size: 1rem; }
+    .call-fab:hover { box-shadow: 0 14px 32px rgba(16, 31, 51, .48); }
+    .wa-fab {
+      background: var(--whatsapp);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(22, 163, 74, .42);
+    }
+    .wa-fab i { font-size: 1.18rem; }
+    .wa-fab:hover { box-shadow: 0 14px 34px rgba(22, 163, 74, .55); }
 
     /* Toast */
     .toast {
@@ -1392,8 +1406,9 @@
       .calc-shell { padding: 22px 18px; }
       .commitment { padding: 34px 26px; }
       .inquiry-card { padding: 22px 18px; }
-      .wa-fab span { display: none; }
-      .wa-fab { padding: 14px; right: 16px; bottom: 16px; }
+      .fab-stack { right: 16px; bottom: 16px; gap: 9px; }
+      .fab-btn span { display: none; }
+      .fab-btn { width: 50px; height: 50px; padding: 0; justify-content: center; }
     }
     @media (max-width: 560px) {
       .container, .hero-content { width: min(100% - 32px, var(--container)); }
@@ -2050,11 +2065,17 @@
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Quick Connect -->
-  <a class="wa-fab" id="waFab" href="https://wa.me/919538325893?text=Hello%20Aurevion%20Tech%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20or%20solar%20requirement." target="_blank" rel="noopener noreferrer" aria-label="Chat with Aurevion Tech on WhatsApp">
-    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-    <span>WhatsApp Us</span>
-  </a>
+  <!-- Floating Quick-Connect Buttons -->
+  <div class="fab-stack" aria-label="Quick contact options">
+    <a class="fab-btn call-fab" href="tel:+919538325893" aria-label="Call Aurevion Tech at +91 95383 25893">
+      <i class="fa-solid fa-phone" aria-hidden="true"></i>
+      <span>Call Us</span>
+    </a>
+    <a class="fab-btn wa-fab" id="waFab" href="https://wa.me/919538325893?text=Hello%20Aurevion%20Tech%2C%20I%20would%20like%20to%20discuss%20an%20engineering%20or%20solar%20requirement." target="_blank" rel="noopener noreferrer" aria-label="Chat with Aurevion Tech on WhatsApp">
+      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <span>WhatsApp Us</span>
+    </a>
+  </div>
 
   <!-- Shared Backdrop -->
   <div class="backdrop" id="backdrop"></div>
@@ -2071,6 +2092,7 @@
     <div class="drawer-body" id="rfqItemsList"></div>
     <div class="drawer-foot">
       <button type="button" class="btn btn-whatsapp" id="drawerWhatsappBtn"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send RFQ on WhatsApp</button>
+      <a href="tel:+919538325893" class="btn btn-outline-navy btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call +91 95383 25893</a>
       <div class="drawer-foot-row">
         <button type="button" class="btn btn-navy btn-sm" id="drawerEmailBtn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email RFQ</button>
         <button type="button" class="btn btn-outline-navy btn-sm" id="drawerDownloadBtn"><i class="fa-solid fa-download" aria-hidden="true"></i> Download .txt</button>
